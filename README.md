@@ -70,7 +70,8 @@ baked into the build is `https://hostettler.io/track` (`VITE_TRACK_ENDPOINT`, a 
 `deploy/web/Dockerfile`).
 
 The **Content-Security-Policy** comes from `web` itself (`deploy/web/nginx.conf`), because only this
-repository knows what the build loads: scripts from `'self'` only; styles from `'self'`, Google Fonts
+repository knows what the build loads: scripts from `'self'` only, plus a nonce fresh per response
+that Cloudflare copies onto the scripts it injects (bot detection, Web Analytics); styles from `'self'`, Google Fonts
 and styled-components' runtime `<style>` element (admitted by the hash of the empty string, since it
 fills that element through CSSOM, which CSP doesn't govern; no `'unsafe-inline'`); fonts from
 `fonts.gstatic.com`; images from `'self'` and `data:` (Vite inlines small images); `connect-src`
