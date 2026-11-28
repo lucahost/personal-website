@@ -58,15 +58,25 @@ two components of [`vps.yaml`](vps.yaml), pushes them to the box's registry, pub
 rendered manifests and moves the tag `live` to them; Flux applies them, and the run waits until
 the pods are Ready. Rollback: revert the commit (its merge deploys the previous state).
 
-| Component | Image                                                                                               | What it does                                                                                                                                                            |
-| --------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `web`     | [`deploy/web/Dockerfile`](deploy/web/Dockerfile): the Vite build on nginx-unprivileged              | Serves the files as host nginx served `/var/www/hostettler.io`: `try_files $uri $uri/ /index.html`, the host's own `mime.types`, no headers, caching or gzip of its own |
-| `track`   | [`scripts/track-proxy/Dockerfile`](scripts/track-proxy/Dockerfile): `server.mjs` on distroless Node | The terminal easter egg's telemetry proxy, OTLP/gRPC to SigNoz                                                                                                          |
+| Component | Image                                                                                               | What it does                                                                                                                                                                                            |
+| --------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web`     | [`deploy/web/Dockerfile`](deploy/web/Dockerfile): the Vite build on nginx-unprivileged              | Serves the files as host nginx served `/var/www/hostettler.io`: `try_files $uri $uri/ /index.html`, the host's own `mime.types`, the Content-Security-Policy (see below); no caching or gzip of its own |
+| `track`   | [`scripts/track-proxy/Dockerfile`](scripts/track-proxy/Dockerfile): `server.mjs` on distroless Node | The terminal easter egg's telemetry proxy, OTLP/gRPC to SigNoz                                                                                                                                          |
 
 Host nginx keeps the site itself (`tenants/personal-website.yaml` in lucahost/vps-gitops renders
-it): TLS, the Cloudflare gate, the security headers, gzip, the logs, `/` → `web` and
-`= /track` → `track`. The telemetry endpoint baked into the build is
-`https://hostettler.io/track` (`VITE_TRACK_ENDPOINT`, a build argument of `deploy/web/Dockerfile`).
+it): TLS, the Cloudflare gate, the shared security headers (HSTS, X-Frame-Options, nosniff,
+Referrer-Policy), gzip, the logs, `/` → `web` and `= /track` → `track`. The telemetry endpoint
+baked into the build is `https://hostettler.io/track` (`VITE_TRACK_ENDPOINT`, a build argument of
+`deploy/web/Dockerfile`).
+
+The **Content-Security-Policy** comes from `web` itself (`deploy/web/nginx.conf`), because only this
+repository knows what the build loads: scripts from `'self'` only; styles from `'self'`, Google Fonts
+and styled-components' runtime `<style>` element (admitted by the hash of the empty string, since it
+fills that element through CSSOM, which CSP doesn't govern; no `'unsafe-inline'`); fonts from
+`fonts.gstatic.com`; images from `'self'` and `data:` (Vite inlines small images); `connect-src`
+`'self'` and `https://hostettler.io/track`; no plugins, no `<base>`, no framing. A new external
+resource, an inline `<script>`/`<style>` in `index.html` or a new beacon target needs a matching
+change there, or the browser blocks it.
 
 ## 🚀 Getting Started
 
