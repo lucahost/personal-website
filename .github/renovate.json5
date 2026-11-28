@@ -44,6 +44,64 @@
     "schedule": ["* 0-7 1 * *"]
   },
 
+  // ---- vps.yaml images and the vps-deploy.yml pin -----------------------
+  // No built-in manager reads either, so two regex managers do. Their PRs
+  // never merge on their own; the vps rules at the end of packageRules hold
+  // each one for a tick on the Dependency Dashboard.
+  //
+  // How an image bump merges (allow -> app -> drop): the cluster admits only
+  // the exact image strings in the platform repo's image allowlist. First a
+  // platform PR allows the new string next to the old one, then the app's
+  // "vps images" PR merges and deploys, then a platform PR drops the old
+  // string. Tick the box only once the allow PR is merged.
+  //
+  // How the pin merges: one app is the canary (named in the deploy-actions
+  // source). Approve "vps-deploy pin" there first, merge it and watch its
+  // deploy, then approve the others.
+  "customManagers": [
+    {
+      // The vps/chart schema's "pinned" form, registry/path:tag@sha256:digest
+      // (postgres.image, redis.image, components.*.image, migrate.image).
+      // Only external registries: never registry.internal, which app CI
+      // writes. Only with a tag: a bare digest has no tag to follow. Anchored
+      // at the line start, so a commented-out image isn't matched. The
+      // template writes the string back byte for byte with only the tag and
+      // digest replaced: the tenant policy compares the full string,
+      // docker.io/library/ prefix included.
+      "customType": "regex",
+      "description": "vps.yaml images",
+      "managerFilePatterns": ["/(^|/)vps\\.yaml$/", "/(^|/)vps/[^/]+\\.yaml$/"],
+      "matchStrings": [
+        "\\n(?<indentation> *)image: (?<depName>(?:docker\\.io|ghcr\\.io|quay\\.io|mcr\\.microsoft\\.com|registry\\.k8s\\.io|gcr\\.io)/[a-z0-9._/-]+):(?<currentValue>[A-Za-z0-9_][A-Za-z0-9._-]{0,127})@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "vps-image",
+      "autoReplaceStringTemplate": "\n{{{indentation}}}image: {{{depName}}}:{{{newValue}}}@{{{newDigest}}}"
+    },
+    {
+      // uses: lucahost/deploy-actions/.github/workflows/vps-deploy.yml@<sha>,
+      // a bare 40-hex SHA the github-actions manager can't follow. git-refs
+      // with the branch as currentValue and the commit as currentDigest is
+      // Renovate's documented way to follow a branch's head. Renovate has no
+      // date variable, so the trailing comment becomes
+      // "# vps-deploy, main@<short sha>". The nested
+      // lucahost/deploy-actions/vps@<sha> in vps-deploy.yml isn't matched: it
+      // moves in deploy-actions PRs.
+      "customType": "regex",
+      "description": "vps-deploy.yml pin",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "\\n(?<indentation> +)uses: lucahost/deploy-actions/\\.github/workflows/vps-deploy\\.yml@(?<currentDigest>[a-f0-9]{40})(?: +#[^\\r\\n]*)?"
+      ],
+      "depNameTemplate": "lucahost/deploy-actions",
+      "packageNameTemplate": "https://github.com/lucahost/deploy-actions",
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs",
+      "depTypeTemplate": "vps-deploy",
+      "autoReplaceStringTemplate": "\n{{{indentation}}}uses: lucahost/deploy-actions/.github/workflows/vps-deploy.yml@{{{newDigest}}}   # vps-deploy, main@{{{newDigestShort}}}"
+    }
+  ],
+
   "packageRules": [
     {
       // Supply-chain buffer: wait 3 days before proposing a new registry
@@ -140,6 +198,87 @@
       "matchPackageNames": ["Npgsql", "Npgsql.**", "EFCore.NamingConventions"],
       "matchUpdateTypes": ["major"],
       "groupName": "dotnet monorepo"
+    },
+
+    // ---- vps.yaml images and the vps-deploy.yml pin (customManagers) -----
+    // Last, so their group wins over the Docker and .NET groups above. The
+    // names are the full strings vps.yaml holds (docker.io/library/postgres),
+    // which the stateful-images rule above (postgres, redis, ...) doesn't
+    // match; the rules below are stricter anyway.
+    {
+      "description": "vps.yaml images: one PR, dashboard approval, no automerge",
+      "matchDepTypes": ["vps-image"],
+      "groupName": "vps images",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      // The same 3-day hold as npm/PyPI/NuGet above. Docker Hub publishes
+      // tag_last_pushed, which Renovate also ages digest updates by; other
+      // registries have no timestamp and would be held forever. Renovate reads
+      // it from Hub's tags API, which pages past 1000 tags (postgres, redis)
+      // only when signed in: without Docker Hub credentials those updates stay
+      // under "Pending Status Checks" on the dashboard until forced there.
+      "description": "vps.yaml images on Docker Hub: hold for 3 days",
+      "matchDepTypes": ["vps-image"],
+      "matchPackageNames": ["docker.io/**"],
+      "minimumReleaseAge": "3 days",
+      "internalChecksFilter": "strict"
+    },
+    {
+      "description": "vps.yaml: no timescale or ib-gateway updates at all",
+      "matchDepTypes": ["vps-image"],
+      "matchPackageNames": ["docker.io/timescale/timescaledb", "docker.io/gnzsnz/ib-gateway"],
+      "enabled": false
+    },
+    {
+      // A major needs pg_upgrade or dump/restore: never a Renovate PR.
+      "description": "vps.yaml postgres: digest and patch updates only",
+      "matchDepTypes": ["vps-image"],
+      "matchPackageNames": ["docker.io/library/postgres"],
+      "matchUpdateTypes": ["!digest", "!patch"],
+      "enabled": false
+    },
+    {
+      // Its tag pairs the Postgres and PostGIS versions (18-3.6); a new tag
+      // is an upgrade of the database, so only rebuilds of the same tag.
+      "description": "vps.yaml postgis: digest updates only",
+      "matchDepTypes": ["vps-image"],
+      "matchPackageNames": ["docker.io/postgis/postgis"],
+      "matchUpdateTypes": ["!digest"],
+      "enabled": false
+    },
+    {
+      "description": "vps.yaml redis: minor and patch updates within its major",
+      "matchDepTypes": ["vps-image"],
+      "matchPackageNames": ["docker.io/library/redis"],
+      "matchUpdateTypes": ["!minor", "!patch"],
+      "enabled": false
+    },
+    {
+      // Phase 2's deploy repos: nothing in them is Renovate's to change.
+      "description": "No vps managers in the vps-app-<app> repos",
+      "matchRepositories": ["lucahost/vps-app-*"],
+      "matchDepTypes": ["vps-image", "vps-deploy"],
+      "enabled": false
+    },
+    {
+      "description": "vps-deploy.yml pin: one PR, dashboard approval, no automerge",
+      "matchDepTypes": ["vps-deploy"],
+      "groupName": "vps-deploy pin",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      // The same line, seen by the github-actions manager: it skips a bare
+      // SHA, or reads a word of the comment as a tag ("# ubuntu-26.04
+      // runners" -> "Could not determine new digest"). The vps-deploy pin
+      // manager owns it.
+      "description": "vps-deploy.yml pin: not through the github-actions manager",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["workflow"],
+      "matchPackageNames": ["lucahost/deploy-actions"],
+      "enabled": false
     }
   ]
 }
