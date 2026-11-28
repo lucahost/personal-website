@@ -1,5 +1,11 @@
 /* Page-level base styles, loaded as a file rather than an inline <style> so the
    Content-Security-Policy (deploy/web/nginx.conf) needs no hash or 'unsafe-inline' for them. */
+
+/* The fonts, from Google Fonts. An @import here, not a <link> in index.html: Cloudflare Fonts
+   rewrites such a <link> into an inline <style>, which the Content-Security-Policy blocks (it
+   honours no nonce), and the fonts would not load. It leaves stylesheets' @imports alone. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
 html,
 body {
   height: 100%;
