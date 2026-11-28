@@ -64,65 +64,7 @@
       }
     </script>
 
-    <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        background-color: #0d1117;
-        color: #e6edf3;
-        /* Prevent horizontal scroll on mobile */
-        overflow-x: hidden;
-        /* Optimize font rendering */
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        font-family:
-          'IBM Plex Sans',
-          system-ui,
-          -apple-system,
-          sans-serif;
-      }
-
-      /* Disable zoom on input focus for iOS */
-      input[type='text'],
-      input[type='search'] {
-        font-size: 16px !important;
-      }
-
-      /* Improve touch scrolling on iOS */
-      * {
-        -webkit-overflow-scrolling: touch;
-      }
-
-      /* Terminal cursor blink */
-      @keyframes blink {
-        0%,
-        50% {
-          opacity: 1;
-        }
-        51%,
-        100% {
-          opacity: 0;
-        }
-      }
-
-      /* Mobile-specific optimizations */
-      @media (max-width: 600px) {
-        body {
-          font-size: 14px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.001ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.001ms !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/src/base.css" />
   </head>
 
   <body>
