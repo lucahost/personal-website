@@ -4,7 +4,7 @@
 # The build stage: Node 26.13.1, NODE_ENV=production, npm ci with the dev dependencies,
 # `npm run build` (tsc, vite build), with the public telemetry endpoint baked in. It builds the
 # same files the old SSH deploy built (the same chunk names), so the switch-over changed no URL.
-FROM docker.io/library/node:26.13.1-trixie-slim@sha256:73c2e404ecdc6a8a8d7febe36ac62fab221fb61627659334a8855a2c198da7a0 AS build
+FROM docker.io/library/node:26.14.0-trixie-slim@sha256:978934d865338a577408d699044dc4a7adfad546af0114143d72c00589645247 AS build
 ENV NODE_ENV=production
 WORKDIR /src
 COPY package.json package-lock.json .npmrc ./
