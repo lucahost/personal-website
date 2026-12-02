@@ -13,6 +13,12 @@ on:
         default: false
         type: boolean
 
+# Least privilege: these jobs run third-party code at new versions (npm ci with
+# install scripts, eslint, tsc, vite), including on Renovate PRs. Nothing here
+# writes to the repo; dependency-review-action only reads the dependency graph.
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -28,6 +34,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # Don't leave the token in .git/config for the steps that follow.
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -77,6 +85,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
