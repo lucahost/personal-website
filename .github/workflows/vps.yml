@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: lucahost/deploy-actions/.github/workflows/vps-deploy.yml@f44147782fb95113d4539f4b43521860e6745e0b   # vps-deploy, main@f441477
+    uses: lucahost/deploy-actions/.github/workflows/vps-deploy.yml@f44147782fb95113d4539f4b43521860e6745e0b # vps-deploy, main@f441477
     with:
       file: vps.yaml
     # The Environment vps's two secrets reach the called job only this way.
