@@ -65,8 +65,8 @@ jobs:
           NODE_ENV: production
           ASTRO_TELEMETRY_DISABLED: 1
 
-      # The guard's own tests, then the guard over dist/: it fails on inline code, fonts or
-      # styles from elsewhere, or anything else the Content-Security-Policy would block.
+      # The guard's own tests, then the guard over dist/: it fails on what the
+      # Content-Security-Policy (deploy/web/nginx.conf) would block in the built HTML and CSS.
       - name: Site has no inline code (CSP)
         run: npm run guard
 

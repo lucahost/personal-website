@@ -19,7 +19,7 @@ terminal prompt and the projects filter.
   prompt. Without JavaScript the filter and the prompt stay hidden and every project shows
 - **🎮 Easter Egg**: a terminal prompt at the end of the home page (try `help`)
 - **Strict Content-Security-Policy**: no inline script or style anywhere, fonts self-hosted;
-  `npm run guard` fails the build on anything the policy would block
+  `npm run guard` fails the build on what the policy would block in the built HTML and CSS
 - **📈 First-party telemetry**: CV downloads, link clicks and terminal commands go to a small
   rate-limited proxy (`scripts/track-proxy`), nothing else
 
@@ -64,8 +64,12 @@ repository knows what the build loads:
 - **Nothing else:** no plugins, no `<base>`, no framing.
 
 A new external resource, an inline `<script>`/`<style>` or a new beacon target needs a matching
-change there, or the browser blocks it. `npm run guard` (`scripts/check-inline-code.mjs`) fails CI
-and the image build on inline code and on scripts, styles or fonts from another origin.
+change there, or the browser blocks it. `npm run guard` (`scripts/check-inline-code.mjs`) reads the
+policy from that file and fails CI and the image build on what it would block in the built HTML
+and CSS: inline code, and scripts, styles, fonts, images, media, frames, form targets and pings
+from elsewhere (`<object>` and `<embed>` at all). It does not scan the `.js` or `.svg` files, and it
+counts an absolute `https://hostettler.io/…` URL as another origin: the site is served on
+`www.hostettler.io` too, where the browser would block it.
 
 ## 🚀 Getting Started
 
@@ -110,8 +114,9 @@ npm run typecheck
 # Run ESLint code quality checks
 npm run lint
 
-# Test the inline-code guard, then run it over dist/ (runs in CI): it fails on anything the
-# Content-Security-Policy would block, such as inline scripts or styles, or fonts from elsewhere
+# Test the inline-code guard, then run it over dist/ (runs in CI): it fails on what the
+# Content-Security-Policy would block in the HTML and CSS, such as inline scripts or styles, or
+# images and fonts from elsewhere (it does not scan the .js or .svg files)
 npm run guard
 
 # Verify CV PDF / OG image are in sync with their sources (runs in CI)
