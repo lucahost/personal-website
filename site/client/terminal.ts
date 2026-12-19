@@ -1,13 +1,15 @@
 /**
  * The terminal prompt (components/Terminal.astro). Every entry is recorded (best-effort, via the
- * rate-limited proxy), then answered by the SPA's own commands (src/lib/terminal.ts).
+ * rate-limited proxy), then answered by the SPA's own commands (src/lib/terminal.ts). The section
+ * is hidden in the HTML and shown here once the prompt works, so without JavaScript there is none.
  * @module site/client/terminal
  */
 
 import { MAX_COMMAND_LENGTH, runCommand } from '../../src/lib/terminal'
 import { trackCommand, trackEvent } from '../../src/lib/track'
 
-const prompt = document.querySelector<HTMLElement>('[data-terminal]')
+const section = document.querySelector<HTMLElement>('[data-terminal-section]')
+const prompt = section?.querySelector<HTMLElement>('[data-terminal]')
 const input = prompt?.querySelector<HTMLInputElement>('input')
 const log = prompt?.querySelector<HTMLElement>('[data-terminal-log]')
 const hint = prompt?.querySelector<HTMLElement>('[data-terminal-hint]')
@@ -25,7 +27,7 @@ function line(sigil: string, text: string, className?: string): HTMLParagraphEle
   return p
 }
 
-if (prompt && input && log && hint) {
+if (section && prompt && input && log && hint) {
   // The input is as wide as its text (CSSOM, which the CSP doesn't govern), so the caret follows it
   const fit = () => {
     input.style.width = `${input.value.length}ch`
@@ -64,4 +66,5 @@ if (prompt && input && log && hint) {
   })
 
   fit()
+  section.hidden = false
 }

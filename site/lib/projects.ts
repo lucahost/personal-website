@@ -1,14 +1,16 @@
 /**
  * The project data (src/constants/projects.ts) as the new site's pages use it.
  *
- * Beware `project.image`: typed as a string for the SPA, but under Astro an image import is an
- * ImageMetadata object (`.src`, `.width`, …). The rows don't show images; whatever page does
- * should settle the type first.
+ * `project.image` is an empty string here: no page shows the pictures, so astro.config.mjs keeps
+ * their imports out of the build (withoutProjectImages). A page that shows them has to drop that
+ * plugin first, and then gets ImageMetadata objects (`.src`, `.width`, …), not the strings the
+ * type declares.
  * @module site/lib/projects
  */
 
 import type { Project, ProjectCategory } from '../../src/types'
 import { HOME_PROJECT_IDS, PROJECTS_DATA } from '../../src/constants/projects'
+import { splitPeriod } from './format'
 
 /** Where a project's row links to: the live site, else the repository, else nowhere */
 export function projectUrl(project: Project): string | undefined {
@@ -34,16 +36,18 @@ export const HOME_PROJECTS: readonly Project[] = HOME_PROJECT_IDS.map((id) => {
 })
 
 /**
- * A project's first and last year, from "2026", "2021-2022" or "2025-present". A project still
- * running ends in the current year. A year the site can't read fails the build.
+ * A project's first and last year, from "2026", "2021-2022" or "2025-present" (with a hyphen, an en
+ * dash or an em dash, as formatPeriod reads them). A project still running ends in the current
+ * year. A year the site can't read fails the build.
  */
 function yearSpan(project: Project, currentYear: number): { start: number, end: number } {
-  const [from, to = from] = project.year.split('-')
+  const parts = splitPeriod(project.year.trim())
+  const [from, to = from] = parts
   const start = Number(from)
   const end = to.toLowerCase() === 'present'
     ? currentYear
     : Number(to)
-  if (!Number.isInteger(start) || !Number.isInteger(end))
+  if (parts.length > 2 || !Number.isInteger(start) || !Number.isInteger(end))
     throw new TypeError(`Project "${project.id}": can't read the year "${project.year}"`)
   return { start, end }
 }
