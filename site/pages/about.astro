@@ -1,0 +1,138 @@
+---
+/**
+ * The About page, read from src/constants/cv.ts as it is (the CV PDF and the OG image mirror the
+ * same file): a standfirst, the CV download, then highlights, experience, skills, education and
+ * credentials, and languages, all as text rows.
+ */
+import {
+  CREDENTIALS,
+  CV_URL,
+  EDUCATION,
+  EXPERIENCE,
+  HIGHLIGHTS,
+  LANGUAGES,
+  SKILLS,
+} from '../../src/constants/cv'
+import Base from '../layouts/Base.astro'
+import { formatPeriod } from '../lib/format'
+import { SITE } from '../lib/site'
+
+const STANDFIRST
+  = 'Engineering manager in Zürich. I care about architecture that scales, delivery that stays pragmatic, and helping the people around me grow.'
+
+/** A skill group's key ("data & infra") as a row label ("Data & infra") */
+function groupLabel(key: string): string {
+  return key.charAt(0).toUpperCase() + key.slice(1)
+}
+
+// One row per role. The company's place and what it is go on its first (newest) row; a company
+// with a single role shows the company's dates, which are exact where the role's are a duration
+const jobs = EXPERIENCE.flatMap((entry) => {
+  const period = entry.roles.length === 1
+    ? entry.period
+    : undefined
+  const firstOrg = [`${entry.company}, ${entry.location}`, entry.context, entry.parallel && 'in parallel']
+    .filter(Boolean)
+    .join(' · ')
+  return entry.roles.map((role, index) => ({
+    when: formatPeriod(period ?? role.period),
+    title: role.title,
+    org: index === 0
+      ? firstOrg
+      : entry.company,
+    description: role.description,
+    link: role.link,
+  }))
+})
+---
+
+<Base title={`About — ${SITE.name}`} description={STANDFIRST}>
+  <div class="page-head">
+    <h1>About</h1>
+    <p class="standfirst">{STANDFIRST}</p>
+    <a
+      class="cv"
+      href={CV_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track-event="cv_download"
+      data-track-label="about"
+    >
+      Download CV (PDF)
+    </a>
+  </div>
+
+  <section class="block" aria-labelledby="highlights-heading">
+    <h2 id="highlights-heading">Highlights</h2>
+    <ul class="plain">
+      {HIGHLIGHTS.map(highlight => <li>{highlight.segments.map(segment => segment.text).join('')}</li>)}
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+    <ul class="jobs">
+      {
+        jobs.map(job => (
+          <li class="job">
+            <span class="job-when">{job.when}</span>
+            <div class="job-what">
+              <p class="job-title">{job.title}</p>
+              <p class="job-org">{job.org}</p>
+              <p class="job-desc">{job.description}</p>
+              {job.link && (
+                <p class="job-desc">
+                  <a href={job.link.url} target="_blank" rel="noopener noreferrer">
+                    {job.link.label}
+                  </a>
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <dl class="kvs">
+      {
+        SKILLS.map(group => (
+          <div class="kv">
+            <dt>{groupLabel(group.key)}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education and credentials</h2>
+    <dl class="kvs">
+      {
+        EDUCATION.map(entry => (
+          <div class="kv">
+            <dt>{formatPeriod(entry.period)}</dt>
+            <dd>
+              <p>{entry.degree}, {entry.school}</p>
+              {entry.detail && <p class="kv-detail">{entry.detail}</p>}
+            </dd>
+          </div>
+        ))
+      }
+      <div class="kv">
+        <dt>Credentials</dt>
+        <dd>{CREDENTIALS.join(', ')}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="languages-heading">
+    <h2 id="languages-heading">Languages</h2>
+    <ul class="plain">
+      {LANGUAGES.map(language => <li>{language}</li>)}
+    </ul>
+  </section>
+</Base>

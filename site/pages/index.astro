@@ -1,0 +1,52 @@
+---
+/**
+ * The home page: the greeting and intro beside the six newest projects (one column on a phone),
+ * the writing section, and the terminal prompt at the end.
+ */
+import { Image } from 'astro:assets'
+import avatar from '../../src/common/img/luca.png'
+import { HOME_INTRO, HOME_WRITING_EMPTY } from '../../src/constants/home'
+import ContactLinks from '../components/ContactLinks.astro'
+import ProjectRows from '../components/ProjectRows.astro'
+import Terminal from '../components/Terminal.astro'
+import Base from '../layouts/Base.astro'
+import { HOME_PROJECTS } from '../lib/projects'
+import { personJsonLd, SITE } from '../lib/site'
+
+const title = `${SITE.name} — ${SITE.jobTitle}`
+---
+
+<Base title={title} description={HOME_INTRO.lead} ogType="profile" jsonLd={personJsonLd()}>
+  <div class="home">
+    <div class="intro">
+      <div class="hello">
+        <Image class="avatar" src={avatar} alt="" width={56} height={56} densities={[1, 2]} loading="eager" />
+        <h1>{HOME_INTRO.greeting}</h1>
+      </div>
+      <p class="lead">{HOME_INTRO.lead}</p>
+      <p class="sub">{HOME_INTRO.sub}</p>
+      <div class="links">
+        <a href="/about">About and CV</a>
+        <ContactLinks />
+      </div>
+    </div>
+
+    <section aria-labelledby="projects-heading">
+      <div class="list-head">
+        <h2 id="projects-heading">Projects</h2>
+        <a href="/projects">All projects</a>
+      </div>
+      <ProjectRows projects={HOME_PROJECTS} />
+    </section>
+  </div>
+
+  {/* While there are no posts: the text alone, no list and no RSS link */}
+  <section class="writing" aria-labelledby="writing-heading">
+    <h2 id="writing-heading">Writing</h2>
+    <div>
+      <p>{HOME_WRITING_EMPTY}</p>
+    </div>
+  </section>
+
+  <Terminal />
+</Base>

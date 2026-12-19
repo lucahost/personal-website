@@ -1,0 +1,21 @@
+---
+/**
+ * The page for an address with nothing at it. nginx serves it once the new site replaces the SPA;
+ * until then the SPA shows its own. Not indexed, and without a canonical URL.
+ */
+import Base from '../layouts/Base.astro'
+import { SITE } from '../lib/site'
+
+const TEXT = 'There is no page at this address. It may have moved when the site was rebuilt.'
+---
+
+<Base title={`Page not found — ${SITE.name}`} description={TEXT} noindex>
+  <div class="page-head">
+    <h1>Page not found</h1>
+    <p class="standfirst">{TEXT}</p>
+  </div>
+  <div class="links">
+    <a href="/">Home page</a>
+    <a href="/projects">Projects</a>
+  </div>
+</Base>

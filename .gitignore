@@ -9,6 +9,9 @@ _SpecRunner.html
 __benchmarks__
 build/
 dist/
+# the new site (astro.config.mjs): its build and the types Astro generates
+dist-site/
+.astro/
 remote-repo/
 coverage/
 .module-cache

@@ -1,0 +1,79 @@
+---
+/**
+ * Every page's frame: the <head> (title, description, canonical URL, social preview, structured
+ * data), the header bar, <main> and the footer. Stylesheets and fonts are bundled files only.
+ */
+import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import { SITE } from '../lib/site'
+import '@fontsource/ibm-plex-sans/400.css'
+import '@fontsource/ibm-plex-sans/500.css'
+import '@fontsource/ibm-plex-sans/600.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '../styles/tokens.css'
+import '../styles/site.css'
+
+interface Props {
+  title: string
+  description: string
+  /** og:type: profile for the home page, article for posts, website for the rest */
+  ogType?: 'profile' | 'website' | 'article'
+  /** The page's structured data, written as a JSON-LD data block (CSP doesn't apply to data) */
+  jsonLd?: Record<string, unknown>
+  /** For the 404 page: kept out of search results, and without a canonical URL */
+  noindex?: boolean
+}
+
+const { title, description, ogType = 'website', jsonLd, noindex = false } = Astro.props
+// With build.format 'file', a page's URL during the build is its file (/index.html,
+// /projects.html); the public URL is without it (/, /projects), as nginx will serve it
+const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/'
+const canonical = new URL(path, Astro.site).href
+const ogImage = new URL(SITE.ogImage.path, Astro.site).href
+// `<` escaped, so no text in the data can close the <script> element early
+const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(SITE.ogImage.width)} />
+    <meta property="og:image:height" content={String(SITE.ogImage.height)} />
+    <meta property="og:image:alt" content={SITE.ogImage.alt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={SITE.twitter} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <SiteHeader current={path} />
+      <main id="main">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

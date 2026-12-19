@@ -1,0 +1,41 @@
+---
+/**
+ * The projects page: every project as a row, running and newest first, with a filter by category.
+ * The filter is client/project-filter.ts; without JavaScript it stays hidden and every row shows.
+ */
+import { PROJECTS_DATA } from '../../src/constants/projects'
+import ProjectRows from '../components/ProjectRows.astro'
+import Base from '../layouts/Base.astro'
+import { projectCategories, sortProjects } from '../lib/projects'
+import { SITE } from '../lib/site'
+
+const STANDFIRST = 'Things I built for myself, for friends, or to learn something.'
+
+// "present" counts as the year of the build
+const projects = sortProjects(PROJECTS_DATA, new Date().getFullYear())
+const categories = projectCategories(projects)
+---
+
+<Base title={`Projects — ${SITE.name}`} description={STANDFIRST}>
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p class="standfirst">{STANDFIRST}</p>
+  </div>
+
+  <div class="filter" role="group" aria-label="Filter by category" data-project-filter hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All {projects.length}</button>
+    {
+      categories.map(item => (
+        <button type="button" data-filter={item.category} aria-pressed="false">
+          {item.label} {item.count}
+        </button>
+      ))
+    }
+  </div>
+
+  <ProjectRows projects={projects} detailed />
+
+  <script>
+    import '../client/project-filter'
+  </script>
+</Base>

@@ -23,6 +23,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Orca Logi Deck',
     year: '2026',
     description: 'Logi Actions SDK plugin bringing Agent Deck for Orca, including Orca Bots and structured chats, to the Logitech MX Creative Keypad, with live agent states on its LCD keys and bot decisions answered from the keypad.',
+    summary: 'Plugin that puts coding agents on the keys of a Logitech keypad',
     image: orcaLogiDeck,
     technologies: [
       'TypeScript',
@@ -39,6 +40,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'LuNa Eats',
     year: '2026',
     description: 'Private meal-planning PWA that plans the week, turns cookbooks into a searchable recipe library read by Claude over MCP, and keeps a shopping list split by store that works offline.',
+    summary: 'Meal-planning app that reads cookbooks into a searchable recipe library',
     image: lunaEats,
     technologies: [
       'Next.js',
@@ -56,6 +58,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'ZüriRadar',
     year: '2026',
     description: 'Interactive open-data explorer for the canton of Zurich, mapping housing market, vacancy rates, building land, climate data, and federal housing policy.',
+    summary: 'Open-data explorer for housing, building land and climate in the canton of Zurich',
     image: zueriRadar,
     technologies: [
       'Next.js',
@@ -72,6 +75,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Move',
     year: '2026',
     description: 'Minimalist 25-minute guided bodyweight workout timer with warm-up, circuit, and cool-down phases, five difficulty levels, and English/German support.',
+    summary: 'A 25-minute guided bodyweight workout timer',
     image: move,
     technologies: ['JavaScript', 'CSS', 'i18n'],
     category: 'web',
@@ -83,6 +87,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'LOORE — 8053',
     year: '2026',
     description: 'Pitch and business plan site for LOORE, a pop-up neighborhood bar in the former Voi store at Loorenstrasse 35 in Zürich-Witikon.',
+    summary: 'Pitch and business plan for a pop-up bar in Zürich-Witikon',
     image: loore,
     technologies: ['HTML', 'CSS', 'Static Site'],
     category: 'web',
@@ -94,6 +99,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Fantasy Brrr',
     year: '2025-present',
     description: 'Hyper-realistic fantasy trading platform with time travel engine for practicing complex financial instruments using historical market data.',
+    summary: 'Practice trading on historical market data, with a time-travel engine',
     image: fantasyBrrr,
     technologies: [
       'ASP.NET Core',
@@ -112,6 +118,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Personal Blog',
     year: '2019-present',
     description: 'Technical blog built with React, MDX, and Navi for sharing insights on software development and technology.',
+    summary: 'An earlier blog setup with React, MDX and Navi',
     image: blog,
     technologies: ['React', 'MDX', 'Navi', 'TypeScript'],
     category: 'web',
@@ -123,6 +130,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Military Planning Tool',
     year: '2024-present',
     description: 'Web application for Swiss military service planning with synchromatrix, daily orders, and weekly planning features.',
+    summary: 'Planning tool for Swiss military service, with a synchromatrix, daily orders and weekly plans',
     image: planningTool,
     technologies: [
       'Next.js',
@@ -139,6 +147,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Quantitative Analysis of Graph Metrics',
     year: '2023',
     description: 'Bachelor thesis exploring network analysis and data science methodologies for graph metric evaluation.',
+    summary: 'Bachelor thesis on network analysis',
     image: thesis,
     technologies: [
       'Network Analysis',
@@ -156,6 +165,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Ethereum Smart Contracts',
     year: '2022',
     description: 'Development and deployment of smart contracts on the Ethereum blockchain with a React frontend.',
+    summary: 'Ethereum smart contracts with a React front end',
     image: smartContracts,
     technologies: [
       'Solidity',
@@ -173,6 +183,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Portal VR',
     year: '2021-2022',
     description: 'Virtual reality puzzle game inspired by Portal, built with Unity and C#.',
+    summary: 'Virtual reality puzzle game inspired by Portal',
     image: portal,
     technologies: [
       'Unity',
@@ -189,6 +200,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Network Analysis',
     year: '2021-2022',
     description: 'Academic research project analyzing complex network structures and their properties.',
+    summary: 'Research project on the structure of complex networks',
     image: network,
     technologies: [
       'Python',
@@ -206,6 +218,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Drugstore App',
     year: '2021-2022',
     description: 'Android application for pharmacy management and medication tracking.',
+    summary: 'Android app for pharmacy management and medication tracking',
     image: drugstore,
     technologies: [
       'Java',
@@ -222,6 +235,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'GO Game',
     year: '2021',
     description: 'Web-based implementation of the ancient board game GO with WebWorkers for AI opponents.',
+    summary: 'The board game Go in the browser, with computer opponents',
     image: go,
     technologies: [
       'Next.js',
@@ -239,6 +253,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'BierGit',
     year: '2019-present',
     description: 'Social platform for groups to track beer rounds and share/manage debts.',
+    summary: 'Groups track beer rounds and settle who owes whom',
     image: biergit,
     technologies: [
       '.NET 10',
@@ -256,6 +271,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'UNO Game',
     year: '2019',
     description: 'Desktop implementation of the classic UNO card game with multiplayer support.',
+    summary: 'The card game UNO as a desktop app, with multiplayer',
     image: uno,
     technologies: [
       'JavaFX',
@@ -271,6 +287,7 @@ export const PROJECTS_DATA: readonly Project[] = [
     title: 'Muuvy',
     year: '2019',
     description: 'Movie discovery and tracking application built with Vaadin framework.',
+    summary: 'Discover and keep track of movies',
     image: muuvy,
     technologies: [
       'Vaadin',
@@ -281,6 +298,20 @@ export const PROJECTS_DATA: readonly Project[] = [
     category: 'web',
     githubUrl: 'https://github.com/muuvy',
   },
+]
+
+/**
+ * The projects on the home page of the new site (site/), in this order: the six newest, as the
+ * list above orders them. The live SPA's home keeps its own selection (FEATURED_IDS in
+ * components/home/FeaturedProjects.tsx) until the new site replaces it.
+ */
+export const HOME_PROJECT_IDS: readonly string[] = [
+  'orca-logi-deck',
+  'luna-eats',
+  'zueri-radar',
+  'move',
+  'loore-8053',
+  'fantasy-brrr',
 ]
 
 export const CATEGORY_COLORS: Record<ProjectCategory, string> = {

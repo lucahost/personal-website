@@ -10,6 +10,8 @@ export interface Project {
   title: string
   year: string
   description: string
+  /** One plain line for the project rows of the new site (site/), no closing full stop */
+  summary: string
   image: string
   technologies: readonly string[]
   category: ProjectCategory

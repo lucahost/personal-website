@@ -1,0 +1,15 @@
+---
+/**
+ * GitHub, LinkedIn and Email. Clicks are recorded as today (social_click, email_click). The email
+ * address isn't in the HTML: client/links.ts puts it into the link and shows it, as the SPA does.
+ */
+import { PROFILE_LINKS } from '../lib/site'
+---
+
+<a href={PROFILE_LINKS.github} target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="github">GitHub</a>
+<a href={PROFILE_LINKS.linkedin} target="_blank" rel="noopener noreferrer" data-track-event="social_click" data-track-label="linkedin">LinkedIn</a>
+<a data-email hidden>Email</a>
+
+<script>
+  import '../client/links'
+</script>

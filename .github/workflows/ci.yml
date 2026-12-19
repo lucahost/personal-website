@@ -62,6 +62,17 @@ jobs:
         env:
           NODE_ENV: production
 
+      # The new site (site/, astro.config.mjs), built next to the SPA until the switch-over;
+      # nothing deploys dist-site/ yet. astro check type-checks it, the guard fails on inline
+      # code the Content-Security-Policy would block.
+      - name: Build new site
+        run: npm run site:build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+
+      - name: New site has no inline code (CSP)
+        run: npm run site:guard
+
       - name: Bundle size analysis
         run: |
           echo "📦 Bundle Analysis:"
