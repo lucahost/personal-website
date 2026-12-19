@@ -5,65 +5,31 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "start": "vite",
-    "build": "tsc && vite build",
+    "dev": "node scripts/astro.mjs dev",
+    "start": "node scripts/astro.mjs dev",
+    "build": "node scripts/astro.mjs check --tsconfig site/tsconfig.json && node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "typecheck": "npx tsc --noEmit",
-    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist",
     "cv:check": "node scripts/check-cv-artifacts.mjs",
-    "cv:stamp": "node scripts/check-cv-artifacts.mjs --update",
-    "site:dev": "node scripts/astro.mjs dev",
-    "site:build": "node scripts/astro.mjs check --tsconfig site/tsconfig.json && node scripts/astro.mjs build",
-    "site:preview": "node scripts/astro.mjs preview",
-    "site:guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist-site"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "dependencies": {
-    "@mui/icons-material": "^9.2.0",
-    "@mui/material": "^9.2.0",
-    "@mui/styled-engine": "npm:@mui/styled-engine-sc@^9.1.1",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-router-dom": "^7.18.2",
-    "styled-components": "^6.4.3",
-    "vite-tsconfig-paths": "^6.1.1"
+    "cv:stamp": "node scripts/check-cv-artifacts.mjs --update"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@astrojs/check": "^0.9.12",
-    "@eslint-react/eslint-plugin": "^5.14.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@types/node": "^26.1.1",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@types/react-router-dom": "^5.3.3",
-    "@vitejs/plugin-react": "^6.0.3",
     "astro": "^7.5.2",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.7.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-format": "^2.0.1",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.3",
-    "history": "^5.3.0",
     "parse5": "^8.1.1",
     "postcss": "^8.5.35",
-    "tslib": "^2.8.1",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.5"
+    "typescript": "^6.0.3"
   },
   "//": "overrides: svgo (an Astro dependency) pins css-what ^7, which has three moderate advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) fixed in 8.1.0. Scoped to svgo, and safe: Astro loads svgo only with an svgOptimizer, which this site does not configure. Drop it once svgo accepts css-what 8. tinypool: an npm audit fix from #71.",
   "overrides": {
@@ -71,8 +37,5 @@
       "css-what": "^8.1.0"
     },
     "tinypool": "^2.2.0"
-  },
-  "resolutions": {
-    "@mui/styled-engine": "npm:@mui/styled-engine-sc@latest"
   }
 }

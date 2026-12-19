@@ -1,5 +1,5 @@
 /**
- * The project data (src/constants/projects.ts) as the new site's pages use it.
+ * The project data (src/constants/projects.ts) as the site's pages use it.
  *
  * `project.image` is an empty string here: no page shows the pictures, so astro.config.mjs keeps
  * their imports out of the build (withoutProjectImages). A page that shows them has to drop that

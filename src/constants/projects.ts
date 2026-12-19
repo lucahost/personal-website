@@ -1,4 +1,4 @@
-import type { Project, ProjectCategory } from '../types'
+import type { Project } from '../types'
 import biergit from '../common/img/biergit.png'
 import drugstore from '../common/img/drugstore.png'
 import fantasyBrrr from '../common/img/fantasyBrrr.png'
@@ -286,9 +286,7 @@ export const PROJECTS_DATA: readonly Project[] = [
 ]
 
 /**
- * The projects on the home page of the new site (site/), in this order: the six newest, as the
- * list above orders them. The live SPA's home keeps its own selection (FEATURED_IDS in
- * components/home/FeaturedProjects.tsx) until the new site replaces it.
+ * The projects on the home page, in this order: the six newest, as the list above orders them.
  */
 export const HOME_PROJECT_IDS: readonly string[] = [
   'orca-logi-deck',
@@ -298,10 +296,3 @@ export const HOME_PROJECT_IDS: readonly string[] = [
   'loore-8053',
   'fantasy-brrr',
 ]
-
-export const CATEGORY_COLORS: Record<ProjectCategory, string> = {
-  web: '#2196F3',
-  mobile: '#4CAF50',
-  research: '#FF9800',
-  game: '#9C27B0',
-} as const

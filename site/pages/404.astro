@@ -1,7 +1,7 @@
 ---
 /**
- * The page for an address with nothing at it. nginx serves it once the new site replaces the SPA;
- * until then the SPA shows its own. Not indexed, and without a canonical URL.
+ * The page for an address with nothing at it: nginx answers with it and status 404 (error_page in
+ * deploy/web/nginx.conf). Not indexed, and without a canonical URL.
  */
 import Base from '../layouts/Base.astro'
 import { SITE } from '../lib/site'

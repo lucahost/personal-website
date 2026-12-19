@@ -1,6 +1,6 @@
 /**
  * The terminal prompt (components/Terminal.astro). Every entry is recorded (best-effort, via the
- * rate-limited proxy), then answered by the SPA's own commands (src/lib/terminal.ts). The section
+ * rate-limited proxy), then answered by the commands in src/lib/terminal.ts. The section
  * is hidden in the HTML and shown here once the prompt works, so without JavaScript there is none.
  * @module site/client/terminal
  */

@@ -10,7 +10,7 @@ export interface Project {
   title: string
   year: string
   description: string
-  /** One plain line for the project rows of the new site (site/), no closing full stop */
+  /** One plain line for the project rows (site/), no closing full stop */
   summary: string
   image: string
   technologies: readonly string[]
@@ -19,19 +19,4 @@ export interface Project {
   liveUrl?: string
   pdfUrl?: string
   featured?: boolean
-}
-
-export type ProjectCounts = Record<ProjectCategory | 'all', number>
-
-export interface ProjectFiltersProps {
-  selectedCategory: string
-  projectCounts: ProjectCounts
-  onCategoryChange: (category: string) => void
-}
-
-export interface ProjectCardProps {
-  project: Project
-  index: number
-  categoryColor: string
-  categoryIcon: React.ReactElement
 }

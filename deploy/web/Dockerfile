@@ -1,17 +1,23 @@
-# The `web` component of vps.yaml: the Vite build, served by nginx-unprivileged (uid 101) on 8080.
-# Built from the repository root (vps.yaml: build.context ".") by deploy-actions' vps-deploy.yml.
+# The `web` component of vps.yaml: the static site (the Astro build), served by nginx-unprivileged
+# (uid 101) on 8080. Built from the repository root (vps.yaml: build.context ".") by deploy-actions'
+# vps-deploy.yml.
 #
-# The build stage: Node 26.13.1, NODE_ENV=production, npm ci with the dev dependencies,
-# `npm run build` (tsc, vite build), with the public telemetry endpoint baked in. It builds the
-# same files the old SSH deploy built (the same chunk names), so the switch-over changed no URL.
+# The build stage: Node (pinned below), NODE_ENV=production, npm ci with the dev dependencies (Astro is
+# one), `npm run build` (astro check, astro build into dist/) with the public telemetry endpoint
+# baked in, then the inline-code guard over that same dist/: an image whose pages the
+# Content-Security-Policy would break doesn't build.
 FROM docker.io/library/node:26.15.1-trixie-slim@sha256:a266399daba0040fc86e4be2b4f076df939265fe7f924814e71542bba94f9c9c AS build
 ENV NODE_ENV=production
+# Astro's anonymous telemetry stays off (scripts/astro.mjs sets it as well)
+ENV ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /src
-COPY package.json package-lock.json .npmrc ./
+COPY package.json package-lock.json ./
 RUN npm ci --include=dev --no-audit --no-fund
 COPY . .
+# astro.config.mjs exposes VITE_ variables to the browser code (vite.envPrefix)
 ARG VITE_TRACK_ENDPOINT=https://hostettler.io/track
-RUN VITE_TRACK_ENDPOINT="$VITE_TRACK_ENDPOINT" npm run build
+RUN VITE_TRACK_ENDPOINT="$VITE_TRACK_ENDPOINT" npm run build \
+ && node scripts/check-inline-code.mjs dist
 
 # The base smoke runs on the cluster too (vps-gitops bootstrap/lib.sh SMOKE_SRC_IMAGE): the
 # linux/amd64 manifest of nginx-unprivileged 1.31.7-alpine3.24.

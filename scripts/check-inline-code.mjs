@@ -21,10 +21,10 @@
  *
  * It fails closed: on a missing directory, on no HTML file, and on CSS it can't parse.
  *
- *   node scripts/check-inline-code.mjs dist-site
+ *   node scripts/check-inline-code.mjs dist
  *
  * scripts/check-inline-code.test.mjs runs it over pages that must pass and pages that must fail;
- * `npm run site:guard` runs that first.
+ * `npm run guard` runs that first.
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -216,11 +216,11 @@ export function checkSite(dir) {
 }
 
 function main() {
-  const dir = path.resolve(process.argv[2] ?? 'dist-site')
+  const dir = path.resolve(process.argv[2] ?? 'dist')
   const { htmlCount, problems } = checkSite(dir)
 
   if (htmlCount === 0) {
-    console.error(`✖ No HTML files in ${dir}. Build the site first (npm run site:build).`)
+    console.error(`✖ No HTML files in ${dir}. Build the site first (npm run build).`)
     process.exit(1)
   }
 

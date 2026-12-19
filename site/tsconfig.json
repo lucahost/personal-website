@@ -1,7 +1,7 @@
 {
-  // The new site's TypeScript settings, for `astro check --tsconfig site/tsconfig.json`.
-  // The SPA keeps the root tsconfig.json (src/ only).
+  // The site's TypeScript settings, for `astro check --tsconfig site/tsconfig.json` (npm run build).
+  // The root tsconfig.json type-checks src/ (the data and the shared lib) on its own.
   "extends": "astro/tsconfigs/strict",
   "include": ["../.astro/types.d.ts", "./**/*"],
-  "exclude": ["../dist-site"]
+  "exclude": ["../dist"]
 }

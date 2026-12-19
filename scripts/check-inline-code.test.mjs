@@ -1,7 +1,7 @@
 /**
  * Tests for scripts/check-inline-code.mjs: markup and CSS it must reject (among them the five ways
  * past the old regex guard that the review of PR 112 found), output it must pass, and the cases
- * where it must fail closed. `npm run site:guard` runs this before the guard itself.
+ * where it must fail closed. `npm run guard` runs this before the guard itself.
  *
  *   node --test scripts/check-inline-code.test.mjs
  */
