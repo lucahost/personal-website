@@ -30,6 +30,7 @@ export const ProjectCard = memo<ProjectCardProps>(({
   categoryIcon,
 }) => {
   const theme = useTheme()
+  const hasLinks = Boolean(project.githubUrl || project.liveUrl || project.pdfUrl)
 
   return (
     <FadeIn delay={index * 50} triggerOnScroll threshold={0.1}>
@@ -178,54 +179,56 @@ export const ProjectCard = memo<ProjectCardProps>(({
             </Box>
           </CardContent>
 
-          {/* Actions */}
-          <CardActions sx={{
-            px: { xs: 1.5, sm: 2 },
-            pb: { xs: 1.5, sm: 2 },
-            justifyContent: 'space-between',
-          }}
-          >
-            <Box sx={{ display: 'flex', gap: 0.5 }}>
-              {project.githubUrl && (
-                <IconButton
-                  tooltip="View on GitHub"
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  size="small"
-                  aria-label={`View ${project.title} on GitHub`}
-                >
-                  <GitHub fontSize="small" />
-                </IconButton>
-              )}
+          {/* Actions: no empty button row when the project has no link */}
+          {hasLinks && (
+            <CardActions sx={{
+              px: { xs: 1.5, sm: 2 },
+              pb: { xs: 1.5, sm: 2 },
+              justifyContent: 'space-between',
+            }}
+            >
+              <Box sx={{ display: 'flex', gap: 0.5 }}>
+                {project.githubUrl && (
+                  <IconButton
+                    tooltip="View on GitHub"
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="small"
+                    aria-label={`View ${project.title} on GitHub`}
+                  >
+                    <GitHub fontSize="small" />
+                  </IconButton>
+                )}
 
-              {project.liveUrl && (
-                <IconButton
-                  tooltip="View Live Demo"
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  size="small"
-                  aria-label={`View ${project.title} live demo`}
-                >
-                  <Launch fontSize="small" />
-                </IconButton>
-              )}
+                {project.liveUrl && (
+                  <IconButton
+                    tooltip="View Live Demo"
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="small"
+                    aria-label={`View ${project.title} live demo`}
+                  >
+                    <Launch fontSize="small" />
+                  </IconButton>
+                )}
 
-              {project.pdfUrl && (
-                <IconButton
-                  tooltip="View PDF"
-                  href={project.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  size="small"
-                  aria-label={`View ${project.title} PDF documentation`}
-                >
-                  <PictureAsPdf fontSize="small" />
-                </IconButton>
-              )}
-            </Box>
-          </CardActions>
+                {project.pdfUrl && (
+                  <IconButton
+                    tooltip="View PDF"
+                    href={project.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="small"
+                    aria-label={`View ${project.title} PDF documentation`}
+                  >
+                    <PictureAsPdf fontSize="small" />
+                  </IconButton>
+                )}
+              </Box>
+            </CardActions>
+          )}
         </Box>
       </AnimatedCard>
     </FadeIn>

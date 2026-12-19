@@ -132,7 +132,6 @@ export const PROJECTS_DATA: readonly Project[] = [
       'Azure AD',
     ],
     category: 'web',
-    githubUrl: 'https://github.com/ekf-abt-52/planning-tool',
     featured: true,
   },
   {
