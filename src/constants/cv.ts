@@ -158,12 +158,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       {
         title: 'Specialist Officer (Captain), Signal Intelligence',
         period: '2019 — Jul 2026',
-        description: 'Deputy operations chief (S3) for a battalion, and its operations chief for one year. Planned and organised training operations and whole annual refresher courses for 300+ personnel, ran brigade-level exercises, and gathered feedback from the troops on newly introduced electronic warfare systems.',
+        description: 'Deputy operations chief (S3) for a battalion, and its operations chief for one year. Planned and organised training operations and whole annual refresher courses for 300+ personnel, ran brigade-level exercises, and gathered feedback on new electronic warfare systems.',
       },
       {
         title: 'Sergeant Major (Technical)',
         period: '2016 — 2019',
-        description: 'Led about 20 signals analysts as their direct superior: trained them and supervised their work on operations.',
+        description: 'Led about 20 signals analysts: trained and supervised them on operations.',
       },
     ],
   },
