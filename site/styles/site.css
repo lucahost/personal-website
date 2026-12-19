@@ -244,6 +244,112 @@ h2 {
   margin: 0;
 }
 
+/* The other pages: a heading and standfirst, then blocks of rows (mock-up: site-direction-about-projects-g7.html) */
+.page-head h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+}
+
+.standfirst {
+  max-width: 38em;
+  margin: 0 0 18px;
+}
+
+.cv {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cv:hover {
+  background: var(--ink);
+  color: var(--egg);
+}
+
+.block {
+  margin-top: 40px;
+}
+
+.block h2 {
+  margin-bottom: 6px;
+}
+
+/* Rows of text between hairlines; the list's own bottom line closes it */
+.plain,
+.jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.kvs {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plain li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Experience, and key-value rows (skills, education): a label column, then the text */
+.job,
+.kv {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 2px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.job {
+  padding: 11px 0;
+}
+
+.kv {
+  padding: 9px 0;
+}
+
+.job-when,
+.kv dt {
+  padding-top: 1px;
+  color: var(--pebble);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.job-what p,
+.kv dd,
+.kv dd p {
+  margin: 0;
+}
+
+.job-title {
+  font-weight: 500;
+}
+
+.job-org {
+  color: var(--pebble);
+}
+
+.job-what .job-desc {
+  max-width: 40em;
+  margin-top: 3px;
+  color: var(--pebble);
+  font-size: 15px;
+}
+
+.kv-detail {
+  color: var(--pebble);
+  font-size: 15px;
+}
+
 /* The terminal prompt */
 .cli {
   margin-top: 64px;
@@ -404,5 +510,14 @@ h2 {
 
   .cli {
     margin-top: 44px;
+  }
+
+  .page-head h1 {
+    font-size: 24px;
+  }
+
+  .job,
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

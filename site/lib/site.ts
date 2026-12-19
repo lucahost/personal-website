@@ -3,6 +3,8 @@
  * @module site/lib/site
  */
 
+import { PROFILE } from '../../src/constants/cv'
+
 export const SITE = {
   name: 'Luca Hostettler',
   url: 'https://hostettler.io',
@@ -11,12 +13,15 @@ export const SITE = {
   /** The page colour (--egg), for the browser's UI */
   themeColor: '#f1f0ea',
   twitter: '@luca_host',
-  /** The social preview card (public/og-image.png). Its alt text says what the image shows. */
+  /**
+   * The social preview card (public/og-image.png), rendered from scripts/og-image.html, which
+   * mirrors cv.ts. Its alt text says what the card shows: the name and the role line.
+   */
   ogImage: {
     path: '/og-image.png',
     width: 1200,
     height: 630,
-    alt: 'Luca Hostettler — Engineering Leader, Platforms & Frameworks',
+    alt: `${PROFILE.name} — ${PROFILE.role}`,
   },
 } as const
 
