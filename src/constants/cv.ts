@@ -13,9 +13,9 @@ export const CV_URL = '/static/media/luca-hostettler-cv.pdf'
 /** Hero / intro copy */
 export const PROFILE = {
   name: 'Luca Hostettler',
-  role: 'Engineering Leader · Platforms & Frameworks',
+  role: 'Engineering Manager · Framework team in logistics',
   tagline: 'Designing resilient systems at scale — and growing the engineers who build them.',
-  summary: 'Engineering leader in Zürich, building the internal frameworks and APIs other product teams build on at Digitec Galaxus, Switzerland’s largest online retailer — shaped around what each team actually needs to ship. I care about scalable architecture, pragmatic delivery, and lifting the people around me.',
+  summary: 'Engineering manager in Zürich, building the internal frameworks and APIs other product teams build on at Digitec Galaxus, Switzerland’s largest online retailer — shaped around what each team actually needs to ship. I care about scalable architecture, pragmatic delivery, and lifting the people around me.',
   // Rendered as an editor-style code comment — relaxed, still professional.
   flavor: '// chaotic good — fueled by coffee & code',
   location: 'Zürich, Switzerland',
@@ -27,19 +27,35 @@ export const PROFILE = {
  */
 export const HIGHLIGHTS: readonly Highlight[] = [
   {
-    id: 'team',
+    id: 'framework-team',
     segments: [
-      { text: 'Founded and grew ' },
-      { text: 'a new platform & frameworks team', em: true },
-      { text: ' — hiring, onboarding and setting its technical direction.' },
+      { text: 'Started the framework team in our logistics area with two people in 2025 and ' },
+      { text: 'grew it to six', em: true },
+      { text: ', including an apprentice; a seventh joins in March 2027.' },
     ],
   },
   {
-    id: 'ai-adoption',
+    id: 'ai-enabling',
     segments: [
-      { text: 'Drove ' },
-      { text: 'AI-assisted engineering adoption', em: true },
-      { text: ' across my area, with a hands-on workshop and the change management behind it.' },
+      { text: 'Founded ' },
+      { text: 'the area’s AI enabling group', em: true },
+      { text: ' in 2026, and with it ran area-wide surveys and three workshops for all logistics feature teams.' },
+    ],
+  },
+  {
+    id: 'componentization',
+    segments: [
+      { text: 'Led the work with five feature teams that met our area’s componentization target and ' },
+      { text: 'retired a legacy monolith', em: true },
+      { text: '.' },
+    ],
+  },
+  {
+    id: 'learning-hour',
+    segments: [
+      { text: 'Co-organise the Learning Hour, a fortnightly tech talk for all of product development, since 2024: ' },
+      { text: 'about 45 sessions', em: true },
+      { text: ' so far.' },
     ],
   },
   {
@@ -51,28 +67,11 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     ],
   },
   {
-    id: 'tenure',
-    segments: [
-      { text: '10+ years', em: true },
-      { text: ' shipping production software, from full-stack apps to logistics platforms.' },
-    ],
-  },
-  {
     id: 'military',
     segments: [
       { text: 'Planned and led military operations involving ' },
       { text: '300+ personnel', em: true },
       { text: ' as a specialist officer.' },
-    ],
-  },
-  {
-    id: 'intranet-admin',
-    segments: [
-      { text: 'Built a rule-based user & group sync product now running at ' },
-      { text: '20+ schools', em: true },
-      { text: ' and keeping ' },
-      { text: '50,000+ users', em: true },
-      { text: ' in sync.' },
     ],
   },
 ]
@@ -90,7 +89,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       {
         title: 'Teamleader Software Engineering',
         period: 'Jun 2025 — Present',
-        description: 'Built and lead a team building the core frameworks and internal APIs other engineering teams depend on, and drive adoption of AI tooling across the engineering organisation. Own hiring, mentoring and technical direction.',
+        description: 'Built and lead the framework team of our logistics area: we build the frameworks and internal APIs the area’s feature teams depend on. I own hiring, people development, the team’s goals and roadmap, and the area’s focus on AI-assisted engineering.',
       },
       {
         title: 'Senior Software Engineer',
@@ -151,7 +150,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
     id: 'swiss-armed-forces',
     company: 'Swiss Armed Forces',
-    context: 'Concurrent leadership commitment',
+    context: 'Militia service',
     location: 'Switzerland',
     period: 'Mar 2016 — Jul 2026',
     parallel: true,
@@ -165,8 +164,24 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
   },
 ]
 
-/** Skills, grouped under monospace keys (icons assigned per group in the Skills component) */
+/**
+ * Skills, grouped under monospace keys (icons assigned per group in the Skills component).
+ * Leadership first, then architecture, then the technology groups.
+ */
 export const SKILLS: readonly SkillGroup[] = [
+  {
+    key: 'leadership',
+    items: [
+      'Team leadership',
+      'Hiring and onboarding',
+      'People development',
+      'Goals and roadmap planning',
+      'Stakeholder management',
+      'Cross-team enablement',
+      'Workshops and teaching',
+      'AI-assisted engineering',
+    ],
+  },
   {
     key: 'architecture',
     items: [
@@ -207,17 +222,6 @@ export const SKILLS: readonly SkillGroup[] = [
     items: ['React', 'TypeScript', 'Next.js'],
   },
   {
-    key: 'leadership',
-    items: [
-      'Team leadership',
-      'Hiring',
-      'Mentoring',
-      'Scrum',
-      'Stakeholder management',
-      'AI-assisted engineering',
-    ],
-  },
-  {
     key: 'foundations',
     items: ['Data Science', 'Network analysis', 'Testing (ISTQB)'],
   },
@@ -235,7 +239,7 @@ export const EDUCATION: readonly EducationEntry[] = [
   {
     id: 'juventus',
     school: 'Juventus Schulen Zürich',
-    degree: 'Dipl. Techniker HF, Software Development',
+    degree: 'Dipl. Techniker HF Software Development, Professional Bachelor',
     period: '2017 — 2020',
     detail: 'Graduated top of class · 5.66 / 6 · Diploma project: "Rule-based User & Group Synchronisation" (ISE IntranetAdmin)',
   },
