@@ -3,11 +3,14 @@
  * The terminal prompt at the end of the home page: the SPA's commands and telemetry
  * (src/lib/terminal.ts, src/lib/track.ts), driven by client/terminal.ts. The last command and its
  * reply appear above the input, announced politely to screen readers.
+ *
+ * The section is hidden in the HTML and shown by the script, as the projects filter is: without
+ * JavaScript there is no prompt that takes text and never answers.
  */
 import { MAX_COMMAND_LENGTH } from '../../src/lib/terminal'
 ---
 
-<section class="cli" aria-label="Terminal">
+<section class="cli" aria-label="Terminal" data-terminal-section hidden>
   <label class="cli-label" for="terminal-input">Rather type? This still works.</label>
   <div class="prompt" data-terminal>
     <div class="prompt-log" data-terminal-log aria-live="polite"></div>

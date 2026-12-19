@@ -1,6 +1,5 @@
 import type { Project, ProjectCategory } from '../types'
 import biergit from '../common/img/biergit.png'
-import blog from '../common/img/blog.png'
 import drugstore from '../common/img/drugstore.png'
 import fantasyBrrr from '../common/img/fantasyBrrr.png'
 import go from '../common/img/go.png'
@@ -109,21 +108,8 @@ export const PROJECTS_DATA: readonly Project[] = [
       'Event Sourcing',
     ],
     category: 'web',
-    githubUrl: 'https://github.com/lucahost/fantasy-brrr',
     liveUrl: 'https://fantasy-brrr.hostettler.io',
     featured: true,
-  },
-  {
-    id: 'personal-blog',
-    title: 'Personal Blog',
-    year: '2019-present',
-    description: 'Technical blog built with React, MDX, and Navi for sharing insights on software development and technology.',
-    summary: 'An earlier blog setup with React, MDX and Navi',
-    image: blog,
-    technologies: ['React', 'MDX', 'Navi', 'TypeScript'],
-    category: 'web',
-    githubUrl: 'https://github.com/lucahost/personal-blog',
-    featured: false,
   },
   {
     id: 'planning-tool',
@@ -262,7 +248,6 @@ export const PROJECTS_DATA: readonly Project[] = [
       'Spring Boot (v1)',
     ],
     category: 'web',
-    githubUrl: 'https://github.com/lucahost/biergit-v2',
     liveUrl: 'https://biergit.hostettler.io',
     featured: true,
   },
