@@ -124,6 +124,24 @@ npm run cv:check
 npm run cv:stamp
 ```
 
+The new Astro site (`site/`) is built next to the SPA until the switch-over; nothing deploys it yet.
+Its scripts run Astro with its telemetry off (`scripts/astro.mjs`):
+
+```bash
+# Development server for the new site
+npm run site:dev
+
+# Type-check (astro check) and build the new site into dist-site/
+npm run site:build
+
+# Serve dist-site/ locally
+npm run site:preview
+
+# Test the inline-code guard, then run it over dist-site/ (runs in CI): it fails on anything the
+# Content-Security-Policy would block, such as inline scripts or styles, or fonts from elsewhere
+npm run site:guard
+```
+
 ## 📄 CV artifacts (PDF & OG image)
 
 Two committed artifacts are **derived** from the CV content and rendered manually:

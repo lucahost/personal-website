@@ -13,9 +13,9 @@
     "preview": "vite preview",
     "cv:check": "node scripts/check-cv-artifacts.mjs",
     "cv:stamp": "node scripts/check-cv-artifacts.mjs --update",
-    "site:dev": "astro dev",
-    "site:build": "astro check --tsconfig site/tsconfig.json && astro build",
-    "site:preview": "astro preview",
+    "site:dev": "node scripts/astro.mjs dev",
+    "site:build": "node scripts/astro.mjs check --tsconfig site/tsconfig.json && node scripts/astro.mjs build",
+    "site:preview": "node scripts/astro.mjs preview",
     "site:guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist-site"
   },
   "browserslist": {
@@ -31,12 +31,9 @@
     ]
   },
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "^5.3.2",
-    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
     "@mui/styled-engine": "npm:@mui/styled-engine-sc@^9.1.1",
-    "astro": "^7.5.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.2",
@@ -47,11 +44,14 @@
     "@antfu/eslint-config": "^10.0.0",
     "@astrojs/check": "^0.9.12",
     "@eslint-react/eslint-plugin": "^5.14.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@types/react-router-dom": "^5.3.3",
     "@vitejs/plugin-react": "^6.0.3",
+    "astro": "^7.5.2",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.7.0",
     "eslint-plugin-astro": "^3.2.3",
@@ -65,8 +65,11 @@
     "typescript": "^6.0.3",
     "vite": "^8.3.5"
   },
+  "//": "overrides: svgo (an Astro dependency) pins css-what ^7, which has three moderate advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) fixed in 8.1.0. Scoped to svgo, and safe: Astro loads svgo only with an svgOptimizer, which this site does not configure. Drop it once svgo accepts css-what 8. tinypool: an npm audit fix from #71.",
   "overrides": {
-    "css-what": "^8.1.0",
+    "svgo": {
+      "css-what": "^8.1.0"
+    },
     "tinypool": "^2.2.0"
   },
   "resolutions": {
