@@ -3,52 +3,34 @@
 [![VPS cluster](https://github.com/lucahost/personal-website/actions/workflows/vps.yml/badge.svg)](https://github.com/lucahost/personal-website/actions/workflows/vps.yml)
 [![CI](https://github.com/lucahost/personal-website/actions/workflows/ci.yml/badge.svg)](https://github.com/lucahost/personal-website/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.1.1-61DAFB?style=flat-square&logo=react&logoColor=white)](https://reactjs.org/)
-[![Material-UI](https://img.shields.io/badge/Material--UI-7.3.1-007FFF?style=flat-square&logo=mui&logoColor=white)](https://mui.com/)
-[![Vite](https://img.shields.io/badge/Vite-7.1.3-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
 
-Modern, responsive personal portfolio website. Features a sleek design, interactive components, and comprehensive project showcase.
+Personal website: static pages built with Astro, served by nginx, with a little JavaScript for the
+terminal prompt and the projects filter.
 
 **🌐 Live Website:** [hostettler.io](https://hostettler.io)
 
 ## ✨ Features
 
-- **🎨 Modern UI/UX**: Material-UI v7 with custom theming and animations
-- **📱 Fully Responsive**: Optimized for all devices from mobile to desktop
-- **⚡ High Performance**: Lazy loading, code splitting, and optimized bundle size
-- **🎮 Easter Egg**: Hidden terminal with Rick Roll surprise
-- **🔍 Project Filtering**: Advanced filtering and search capabilities
-- **♿ Accessible**: ARIA labels, keyboard navigation, and touch-friendly interactions
-- **🌙 Dark Theme**: Beautiful dark mode design
-- **📈 Analytics Ready**: Structured for easy integration with tracking tools
+- **Static pages**: Home, About (the CV), Projects and a 404 page, each a plain HTML file with its
+  own title, description and social preview (and, but for the 404 page, a canonical URL); a
+  sitemap and `robots.txt`
+- **Little JavaScript**: two small bundled scripts, for the projects filter and the terminal
+  prompt. Without JavaScript the filter and the prompt stay hidden and every project shows
+- **🎮 Easter Egg**: a terminal prompt at the end of the home page (try `help`)
+- **Strict Content-Security-Policy**: no inline script or style anywhere, fonts self-hosted;
+  `npm run guard` fails the build on anything the policy would block
+- **📈 First-party telemetry**: CV downloads, link clicks and terminal commands go to a small
+  rate-limited proxy (`scripts/track-proxy`), nothing else
 
 ## 🛠️ Tech Stack
 
-### **Frontend Framework**
-
-- **React 19.1.1** - Latest React with concurrent features
-- **TypeScript 5.9** - Full type safety and developer experience
-- **Vite 7.1.3** - Lightning-fast build tool and dev server
-
-### **UI & Styling**
-
-- **Material-UI v7.3.1** - Modern React component library
-- **Styled Components** - CSS-in-JS styling solution
-- **Material Icons** - Comprehensive icon library
-- **Custom Animations** - Smooth transitions and hover effects
-
-### **Development Tools**
-
-- **ESLint 9** - Advanced code linting and quality checks
-- **TypeScript ESLint** - Type-aware linting rules
-- **React Hooks ESLint** - React-specific linting
-- **Browserslist** - Cross-browser compatibility
-
-### **Build & Deployment**
-
-- **GitHub Actions** - Continuous Integration/Deployment
-- **Security Auditing** - Automated vulnerability scanning
-- **VPS cluster** - k3s + Flux on the Hetzner VPS (see [Deployment](#-deployment))
+- **Astro 7** (static output) and **TypeScript**, plain CSS, IBM Plex Sans and Mono self-hosted
+  through `@fontsource`
+- **ESLint** (`@antfu/eslint-config`, with Astro and the HTML/CSS/Markdown formatters),
+  `astro check` and `tsc` for type checking
+- **GitHub Actions** for CI, the security audit and the deploy to the VPS cluster (k3s + Flux on the
+  Hetzner VPS, see [Deployment](#-deployment))
 
 ## 🚢 Deployment
 
@@ -58,10 +40,10 @@ two components of [`vps.yaml`](vps.yaml), pushes them to the box's registry, pub
 rendered manifests and moves the tag `live` to them; Flux applies them, and the run waits until
 the pods are Ready. Rollback: revert the commit (its merge deploys the previous state).
 
-| Component | Image                                                                                               | What it does                                                                                                                                                                                            |
-| --------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `web`     | [`deploy/web/Dockerfile`](deploy/web/Dockerfile): the Vite build on nginx-unprivileged              | Serves the files as host nginx served `/var/www/hostettler.io`: `try_files $uri $uri/ /index.html`, the host's own `mime.types`, the Content-Security-Policy (see below); no caching or gzip of its own |
-| `track`   | [`scripts/track-proxy/Dockerfile`](scripts/track-proxy/Dockerfile): `server.mjs` on distroless Node | The terminal easter egg's telemetry proxy, OTLP/gRPC to SigNoz                                                                                                                                          |
+| Component | Image                                                                                               | What it does                                                                                                                                                                                                                             |
+| --------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web`     | [`deploy/web/Dockerfile`](deploy/web/Dockerfile): the Astro build on nginx-unprivileged             | Serves `dist/`: a page by its address without `.html` (`/about` is `about.html`), the 404 page with status 404, no 304 for any page, the host's own `mime.types`, the Content-Security-Policy (see below); no caching or gzip of its own |
+| `track`   | [`scripts/track-proxy/Dockerfile`](scripts/track-proxy/Dockerfile): `server.mjs` on distroless Node | The telemetry proxy, OTLP/gRPC to SigNoz                                                                                                                                                                                                 |
 
 Host nginx keeps the site itself (`tenants/personal-website.yaml` in lucahost/vps-gitops renders
 it): TLS, the Cloudflare gate, the shared security headers (HSTS, X-Frame-Options, nosniff,
@@ -70,21 +52,27 @@ baked into the build is `https://hostettler.io/track` (`VITE_TRACK_ENDPOINT`, a 
 `deploy/web/Dockerfile`).
 
 The **Content-Security-Policy** comes from `web` itself (`deploy/web/nginx.conf`), because only this
-repository knows what the build loads: scripts from `'self'` only, plus a nonce fresh per response
-that Cloudflare copies onto the scripts it injects (bot detection, Web Analytics); styles from `'self'`, Google Fonts
-and styled-components' runtime `<style>` element (admitted by the hash of the empty string, since it
-fills that element through CSSOM, which CSP doesn't govern; no `'unsafe-inline'`); fonts from
-`fonts.gstatic.com`; images from `'self'` and `data:` (Vite inlines small images); `connect-src`
-`'self'` and `https://hostettler.io/track`; no plugins, no `<base>`, no framing. A new external
-resource, an inline `<script>`/`<style>` in `index.html` or a new beacon target needs a matching
-change there, or the browser blocks it.
+repository knows what the build loads:
+
+- **Scripts:** from `'self'` only, plus a nonce fresh per response that Cloudflare copies onto the
+  scripts it injects (bot detection, Web Analytics). That nonce is why no page is ever answered with
+  a 304.
+- **Styles and fonts:** from `'self'` only (the bundled stylesheet and the self-hosted IBM Plex);
+  no `'unsafe-inline'`.
+- **Images:** from `'self'` and `data:`.
+- **`connect-src`:** `'self'` and `https://hostettler.io/track`.
+- **Nothing else:** no plugins, no `<base>`, no framing.
+
+A new external resource, an inline `<script>`/`<style>` or a new beacon target needs a matching
+change there, or the browser blocks it. `npm run guard` (`scripts/check-inline-code.mjs`) fails CI
+and the image build on inline code and on scripts, styles or fonts from another origin.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- **Node.js** (v18 or higher)
-- **npm** (v8 or higher)
+- **Node.js** 26 (as CI and the Dockerfile)
+- **npm**
 
 ### Installation
 
@@ -94,52 +82,43 @@ git clone https://github.com/lucahost/personal-website.git
 cd personal-website
 
 # Install dependencies
-npm install
+npm ci
 
-# Start development server
-npm start
+# Start the development server
+npm run dev
 ```
 
-The application will be available at `http://localhost:5173`
+The site will be available at `http://localhost:4321`.
 
 ### Available Scripts
 
-```bash
-# Development server with hot reload
-npm start
+The Astro scripts run Astro with its telemetry off (`scripts/astro.mjs`).
 
-# Build for production
+```bash
+# Development server with hot reload (npm start does the same)
+npm run dev
+
+# Type-check (astro check) and build the site into dist/
 npm run build
+
+# Serve dist/ locally
+npm run preview
+
+# Type-check src/ (the data and the shared code)
+npm run typecheck
 
 # Run ESLint code quality checks
 npm run lint
 
-# Preview production build locally
-npm run preview
+# Test the inline-code guard, then run it over dist/ (runs in CI): it fails on anything the
+# Content-Security-Policy would block, such as inline scripts or styles, or fonts from elsewhere
+npm run guard
 
 # Verify CV PDF / OG image are in sync with their sources (runs in CI)
 npm run cv:check
 
 # Refresh the artifact stamp after re-rendering the CV PDF / OG image
 npm run cv:stamp
-```
-
-The new Astro site (`site/`) is built next to the SPA until the switch-over; nothing deploys it yet.
-Its scripts run Astro with its telemetry off (`scripts/astro.mjs`):
-
-```bash
-# Development server for the new site
-npm run site:dev
-
-# Type-check (astro check) and build the new site into dist-site/
-npm run site:build
-
-# Serve dist-site/ locally
-npm run site:preview
-
-# Test the inline-code guard, then run it over dist-site/ (runs in CI): it fails on anything the
-# Content-Security-Policy would block, such as inline scripts or styles, or fonts from elsewhere
-npm run site:guard
 ```
 
 ## 📄 CV artifacts (PDF & OG image)
@@ -189,25 +168,22 @@ git add public/static/media/luca-hostettler-cv.pdf public/og-image.png scripts/c
 ## 🏗️ Project Structure
 
 ```text
+site/                    # The site (astro.config.mjs: srcDir)
+├── pages/               # One file per page, plus sitemap.xml.ts
+├── layouts/Base.astro   # The <head> and the frame of every page
+├── components/          # Header, footer, project rows, contact links, terminal
+├── client/              # The bundled browser scripts (filter, terminal, links)
+├── lib/                 # Helpers the pages use (site constants, periods, projects)
+└── styles/              # tokens.css and site.css
 src/
-├── components/           # React components
-│   ├── home/            # Homepage components
-│   ├── project/         # Project showcase components
-│   ├── ui/              # Reusable UI components
-│   └── ErrorBoundary.tsx
-├── hooks/               # Custom React hooks
-│   ├── useProjects.ts
-│   ├── useLocalStorage.ts
-│   └── useHover.ts
-├── types/               # TypeScript type definitions
-│   ├── project.ts
-│   └── index.ts
-├── constants/           # App constants and data
-│   └── projects.ts
-├── common/             # Shared assets and utilities
-│   └── img/
-├── theme.ts            # Material-UI theme configuration
-└── App.tsx             # Root application component
+├── constants/           # The content: cv.ts (CV, also the PDF), home.ts, projects.ts
+├── lib/                 # terminal.ts (the prompt's commands), track.ts (telemetry)
+├── types/               # TypeScript types of the content
+└── common/img/          # The avatar and the project pictures
+public/                  # Copied as is: favicon, icons, PDFs, og-image.png, robots.txt
+scripts/                 # astro.mjs, the inline-code guard and its tests, the CV artifact check
+                         # and templates, the telemetry proxy
+deploy/web/              # Dockerfile, nginx.conf and mime.types of the `web` component
 ```
 
 ---
