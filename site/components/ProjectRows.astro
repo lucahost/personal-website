@@ -1,13 +1,19 @@
 ---
-/** Projects as rows: the title (linked to the live site, else the repository), year and summary. */
+/**
+ * Projects as rows: the title (linked to the live site, else the repository), the years and the
+ * summary. `detailed` adds a line with the technologies and every link, and the row's category
+ * for the projects page's filter.
+ */
 import type { Project } from '../../src/types'
-import { projectUrl } from '../lib/projects'
+import { formatPeriod } from '../lib/format'
+import { projectLinks, projectUrl } from '../lib/projects'
 
 interface Props {
   projects: readonly Project[]
+  detailed?: boolean
 }
 
-const { projects } = Astro.props
+const { projects, detailed = false } = Astro.props
 ---
 
 <ul class="rows">
@@ -15,7 +21,7 @@ const { projects } = Astro.props
     projects.map((project) => {
       const href = projectUrl(project)
       return (
-        <li>
+        <li data-category={detailed ? project.category : undefined}>
           <span class="row-title">
             {href
               ? (
@@ -25,8 +31,18 @@ const { projects } = Astro.props
                 )
               : project.title}
           </span>
-          <span class="row-year">{project.year}</span>
+          <span class="row-year">{formatPeriod(project.year)}</span>
           <span class="row-summary">{project.summary}</span>
+          {detailed && (
+            <span class="row-meta">
+              <span class="row-tech">{project.technologies.join(', ')}</span>
+              {projectLinks(project).map(link => (
+                <a href={link.url} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
+            </span>
+          )}
         </li>
       )
     })

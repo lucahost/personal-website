@@ -20,9 +20,11 @@ interface Props {
   ogType?: 'profile' | 'website' | 'article'
   /** The page's structured data, written as a JSON-LD data block (CSP doesn't apply to data) */
   jsonLd?: Record<string, unknown>
+  /** For the 404 page: kept out of search results, and without a canonical URL */
+  noindex?: boolean
 }
 
-const { title, description, ogType = 'website', jsonLd } = Astro.props
+const { title, description, ogType = 'website', jsonLd, noindex = false } = Astro.props
 // With build.format 'file', a page's URL during the build is its file (/index.html,
 // /projects.html); the public URL is without it (/, /projects), as nginx will serve it
 const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/'
@@ -40,7 +42,8 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" />
     <meta name="theme-color" content={SITE.themeColor} />
 
@@ -48,7 +51,7 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content={String(SITE.ogImage.width)} />
     <meta property="og:image:height" content={String(SITE.ogImage.height)} />

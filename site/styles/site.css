@@ -144,6 +144,7 @@ h2 {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid var(--line);
 }
 
 .rows li {
@@ -152,10 +153,6 @@ h2 {
   gap: 1px 18px;
   padding: 10px 0;
   border-top: 1px solid var(--line);
-}
-
-.rows li:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .row-title {
@@ -175,6 +172,54 @@ h2 {
   grid-column: 1;
   color: var(--pebble);
   font-size: 15px;
+}
+
+/* The projects page: technologies, then the links at the end of the line */
+.row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 2px 14px;
+  margin-top: 2px;
+  color: var(--pebble);
+  font-size: 14px;
+}
+
+.row-tech {
+  margin-right: auto;
+}
+
+/* The category filter: toggle buttons, the pressed one filled */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.filter button {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pebble);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filter button:hover {
+  border-color: var(--pebble);
+}
+
+.filter button:focus-visible {
+  border-radius: 999px;
+}
+
+.filter button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--egg);
 }
 
 /* Home: the intro beside the projects, then writing, then the terminal */
