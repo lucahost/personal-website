@@ -7,13 +7,16 @@ interface Props {
 
 const { current } = Astro.props
 
-// Writing is a page of a later step; until it exists, its link gets the 404 page
+// Writing is a page of a later step: its menu item stays hidden until that page exists (the step
+// sets this to true). The home page's Writing section stays as it is.
+const SHOW_WRITING = false
+
 const NAV = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
-  { href: '/writing', label: 'Writing' },
+  { href: '/writing', label: 'Writing', hidden: !SHOW_WRITING },
   { href: '/about', label: 'About' },
-] as const
+].filter(item => !item.hidden)
 ---
 
 <header class="bar">
