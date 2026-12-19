@@ -88,12 +88,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     roles: [
       {
         title: 'Teamleader Software Engineering',
-        period: 'Jun 2025 — Present',
+        period: 'May 2025 — Present',
         description: 'Lead the framework team of our logistics area since its start: we build the frameworks and internal APIs the area’s feature teams build on, and took over components no team owned to turn them into products. I own hiring, onboarding and each engineer’s development plan, and set the team’s rhythm: a shared vision and mission, quarterly goals owned by team members, stakeholder reviews about every three weeks and a yearly roadmap. I also own the area’s focus on AI-assisted engineering, and I am one of six people drafting how proven AI agent workflows become standard for all teams.',
       },
       {
         title: 'Senior Software Engineer',
-        period: 'Aug 2024 — Jun 2025',
+        period: 'Aug 2024 — May 2025',
         description: 'Solution architect for an automated pallet buffer in our main logistics centre: wrote the implementation concept, took it through the architecture board and worked with the external suppliers through testing. It went live in August 2025. Scrum Master of my team alongside, and product-responsible for the warehouse-transfer domain.',
       },
       {
@@ -156,9 +156,14 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     parallel: true,
     roles: [
       {
-        title: 'Specialist Officer (Captain), Signals',
-        period: 'Mar 2016 — Jul 2026',
-        description: 'Deputy operations chief (S3) for a battalion. Planned and led operations involving 300+ personnel, coordinated the staff cell and ran brigade-level exercises.',
+        title: 'Specialist Officer (Captain), Signal Intelligence',
+        period: '2019 — Jul 2026',
+        description: 'Deputy operations chief (S3) for a battalion, and its operations chief for one year. Planned and organised training operations and whole annual refresher courses for 300+ personnel, ran brigade-level exercises, and gathered feedback from the troops on newly introduced electronic warfare systems.',
+      },
+      {
+        title: 'Sergeant Major (Technical)',
+        period: '2016 — 2019',
+        description: 'Led about 20 signals analysts as their direct superior: trained them and supervised their work on operations.',
       },
     ],
   },
