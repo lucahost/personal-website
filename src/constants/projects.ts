@@ -5,9 +5,11 @@ import drugstore from '../common/img/drugstore.png'
 import fantasyBrrr from '../common/img/fantasyBrrr.png'
 import go from '../common/img/go.png'
 import loore from '../common/img/loore.svg'
+import lunaEats from '../common/img/lunaEats.png'
 import move from '../common/img/move.png'
 import muuvy from '../common/img/muuvy.png'
 import network from '../common/img/network.jpg'
+import orcaLogiDeck from '../common/img/orcaLogiDeck.png'
 import planningTool from '../common/img/planningTool.png'
 import portal from '../common/img/portal.png'
 import smartContracts from '../common/img/smartContracts.png'
@@ -16,6 +18,39 @@ import uno from '../common/img/uno.png'
 import zueriRadar from '../common/img/zueriRadar.png'
 
 export const PROJECTS_DATA: readonly Project[] = [
+  {
+    id: 'orca-logi-deck',
+    title: 'Orca Logi Deck',
+    year: '2026',
+    description: 'Logi Actions SDK plugin bringing Agent Deck for Orca, including Orca Bots and structured chats, to the Logitech MX Creative Keypad, with live agent states on its LCD keys and bot decisions answered from the keypad.',
+    image: orcaLogiDeck,
+    technologies: [
+      'TypeScript',
+      'C#',
+      'Logi Actions SDK',
+      'Node.js',
+    ],
+    category: 'web',
+    githubUrl: 'https://github.com/lucahost/orca-logi-deck',
+    featured: true,
+  },
+  {
+    id: 'luna-eats',
+    title: 'LuNa Eats',
+    year: '2026',
+    description: 'Private meal-planning PWA that plans the week, turns cookbooks into a searchable recipe library read by Claude over MCP, and keeps a shopping list split by store that works offline.',
+    image: lunaEats,
+    technologies: [
+      'Next.js',
+      'ASP.NET Core',
+      'PostgreSQL',
+      'PWA',
+      'MCP',
+    ],
+    category: 'web',
+    liveUrl: 'https://luna-eats.hostettler.io',
+    featured: true,
+  },
   {
     id: 'zueri-radar',
     title: 'ZüriRadar',
@@ -81,7 +116,6 @@ export const PROJECTS_DATA: readonly Project[] = [
     technologies: ['React', 'MDX', 'Navi', 'TypeScript'],
     category: 'web',
     githubUrl: 'https://github.com/lucahost/personal-blog',
-    liveUrl: 'https://blog.hostettler.io',
     featured: false,
   },
   {
@@ -99,7 +133,6 @@ export const PROJECTS_DATA: readonly Project[] = [
     ],
     category: 'web',
     githubUrl: 'https://github.com/ekf-abt-52/planning-tool',
-    liveUrl: 'https://ekf.hostettler.io',
     featured: true,
   },
   {
