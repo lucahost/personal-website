@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config'
 
 /**
  * src/constants/projects.ts imports a picture for every project (the SPA's cards show them). No
- * page of this site shows one, but Astro emits every image that's imported: 17 files, about
- * 450 KB in dist-site/_astro that nothing links to. In this build each of those imports is an
+ * page of this site shows one, but Astro emits every image that's imported: one file per project,
+ * about 450 KB in dist-site/_astro, that nothing links to. In this build each of those imports is an
  * empty string instead, which is also the type the data declares (`image: string`). A page that
  * shows the pictures has to drop this plugin and import them as Astro images.
  */
