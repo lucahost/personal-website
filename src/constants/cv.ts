@@ -15,7 +15,7 @@ export const PROFILE = {
   name: 'Luca Hostettler',
   role: 'Engineering Manager · Framework team in logistics',
   tagline: 'Designing resilient systems at scale — and growing the engineers who build them.',
-  summary: 'Engineering manager in Zürich, building the internal frameworks and APIs other product teams build on at Digitec Galaxus, Switzerland’s largest online retailer — shaped around what each team actually needs to ship. I care about scalable architecture, pragmatic delivery, and lifting the people around me.',
+  summary: 'Engineering manager in Zürich. I lead the framework team of the logistics area at Digitec Galaxus, Switzerland’s largest online retailer. We build the frameworks other product teams build on, clear roadblocks and remove technical debt. I care about pragmatic delivery, resilient architecture and growing the people around me.',
   // Rendered as an editor-style code comment — relaxed, still professional.
   flavor: '// chaotic good — fueled by coffee & code',
   location: 'Zürich, Switzerland',
@@ -55,7 +55,7 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     segments: [
       { text: 'Co-organise the Learning Hour, a fortnightly tech talk for all of product development, since 2024: ' },
       { text: 'about 45 sessions', em: true },
-      { text: ' so far.' },
+      { text: ' so far, with 33 to 52 attendees each in 2024.' },
     ],
   },
   {
@@ -89,17 +89,17 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       {
         title: 'Teamleader Software Engineering',
         period: 'Jun 2025 — Present',
-        description: 'Built and lead the framework team of our logistics area: we build the frameworks and internal APIs the area’s feature teams depend on. I own hiring, people development, the team’s goals and roadmap, and the area’s focus on AI-assisted engineering.',
+        description: 'Lead the framework team of our logistics area since its start: we build the frameworks and internal APIs the area’s feature teams build on, and took over components no team owned to turn them into products. I own hiring, onboarding and each engineer’s development plan, and set the team’s rhythm: a shared vision and mission, quarterly goals owned by team members, stakeholder reviews about every three weeks and a yearly roadmap. I also own the area’s focus on AI-assisted engineering, and I am one of six people drafting how proven AI agent workflows become standard for all teams.',
       },
       {
         title: 'Senior Software Engineer',
         period: 'Aug 2024 — Jun 2025',
-        description: 'Product-responsible for the logistics warehouse-transfer domain — enabling in-store pickup and orchestrating truck departures within tight delivery windows. Designed resilient, scalable services integrated with core ERP processes.',
+        description: 'Solution architect for an automated pallet buffer in our main logistics centre: wrote the implementation concept, took it through the architecture board and worked with the external suppliers through testing. It went live in August 2025. Scrum Master of my team alongside, and product-responsible for the warehouse-transfer domain.',
       },
       {
         title: 'Software Engineer',
         period: 'Feb 2023 — Aug 2024',
-        description: 'Joined the new last-mile team "Firefly" and helped build "Flash Delivery", the same-day delivery option now reaching 55% of Swiss customers.',
+        description: 'Joined the new last-mile team "Firefly" and helped build "Flash Delivery", the same-day delivery option now reaching 55% of Swiss households.',
       },
     ],
   },
