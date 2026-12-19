@@ -9,36 +9,9 @@
 import { Box } from '@mui/material'
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { CV_URL } from '../../constants/cv'
 import { ACCENT, BORDER, MONO, MUTED, SURFACE, TEXT } from '../../constants/design'
+import { MAX_COMMAND_LENGTH, runCommand } from '../../lib/terminal'
 import { trackCommand, trackEvent } from '../../lib/track'
-
-const RICKROLL_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-
-interface CommandResult {
-  reply: string
-  /** URL to open in a new tab, if any */
-  open?: string
-  /** Interaction event to record, if any */
-  event?: string
-}
-
-function runCommand(raw: string): CommandResult {
-  switch (raw.toLowerCase()) {
-    case 'help':
-      return { reply: 'commands: help · whoami · cv · dare' }
-    case 'whoami':
-      return { reply: 'a curious visitor with good taste 👋' }
-    case 'cv':
-    case 'resume':
-      return { reply: 'opening cv… 📄', open: CV_URL, event: 'cv_download' }
-    case 'dare':
-    case 'rickroll': // og keyword still works, just not advertised
-      return { reply: 'rolling the dice… 🎲', open: RICKROLL_URL }
-    default:
-      return { reply: `command not found: ${raw}. try "help".` }
-  }
-}
 
 interface Entry {
   cmd: string
@@ -137,7 +110,7 @@ export const TerminalEasterEgg: React.FC = () => {
             ref={inputRef}
             type="text"
             value={value}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setValue(e.target.value.slice(0, 120))}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setValue(e.target.value.slice(0, MAX_COMMAND_LENGTH))}
             onKeyDown={onKeyDown}
             aria-label="terminal input"
             autoComplete="off"

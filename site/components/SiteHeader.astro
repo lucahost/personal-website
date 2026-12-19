@@ -1,0 +1,30 @@
+---
+/** The bar at the top of every page: the site name with its yellow dot, and the menu. */
+interface Props {
+  /** The current page's path, to mark its menu item */
+  current: string
+}
+
+const { current } = Astro.props
+
+// Projects, Writing and About are pages of later steps; until they exist these links 404 here
+const NAV = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/about', label: 'About' },
+] as const
+---
+
+<header class="bar">
+  <div class="site">
+    <span class="yolk" aria-hidden="true"></span>
+    <a href="/">Luca Hostettler</a>
+  </div>
+  <nav class="nav" aria-label="Main">
+    {NAV.map((item) => {
+      const isCurrent = item.href === current
+      return <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>{item.label}</a>
+    })}
+  </nav>
+</header>

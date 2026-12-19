@@ -1,0 +1,37 @@
+---
+/**
+ * The terminal prompt at the end of the home page: the SPA's commands and telemetry
+ * (src/lib/terminal.ts, src/lib/track.ts), driven by client/terminal.ts. The last command and its
+ * reply appear above the input, announced politely to screen readers.
+ */
+import { MAX_COMMAND_LENGTH } from '../../src/lib/terminal'
+---
+
+<section class="cli" aria-label="Terminal">
+  <label class="cli-label" for="terminal-input">Rather type? This still works.</label>
+  <div class="prompt" data-terminal>
+    <div class="prompt-log" data-terminal-log aria-live="polite"></div>
+    <div class="prompt-line">
+      <span class="prompt-sigil" aria-hidden="true">~$</span>
+      <span class="prompt-field">
+        <input
+          id="terminal-input"
+          class="prompt-input"
+          type="text"
+          maxlength={MAX_COMMAND_LENGTH}
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          aria-describedby="terminal-hint"
+        />
+        <span class="caret" aria-hidden="true"></span>
+        <span class="prompt-hint" id="terminal-hint" data-terminal-hint>type "help" and press Enter</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../client/terminal'
+</script>
