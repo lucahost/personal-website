@@ -1,0 +1,6 @@
+# Every page may be indexed; the 404 page says noindex itself. Cloudflare puts its own managed
+# block in front of this file.
+User-agent: *
+Allow: /
+
+Sitemap: https://hostettler.io/sitemap.xml
