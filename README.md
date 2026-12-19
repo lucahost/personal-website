@@ -40,10 +40,10 @@ two components of [`vps.yaml`](vps.yaml), pushes them to the box's registry, pub
 rendered manifests and moves the tag `live` to them; Flux applies them, and the run waits until
 the pods are Ready. Rollback: revert the commit (its merge deploys the previous state).
 
-| Component | Image                                                                                               | What it does                                                                                                                                                                                                                             |
-| --------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `web`     | [`deploy/web/Dockerfile`](deploy/web/Dockerfile): the Astro build on nginx-unprivileged             | Serves `dist/`: a page by its address without `.html` (`/about` is `about.html`), the 404 page with status 404, no 304 for any page, the host's own `mime.types`, the Content-Security-Policy (see below); no caching or gzip of its own |
-| `track`   | [`scripts/track-proxy/Dockerfile`](scripts/track-proxy/Dockerfile): `server.mjs` on distroless Node | The telemetry proxy, OTLP/gRPC to SigNoz                                                                                                                                                                                                 |
+| Component | Image                                                                                               | What it does                                                                                                                                                                                                                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web`     | [`deploy/web/Dockerfile`](deploy/web/Dockerfile): the Astro build on nginx-unprivileged             | Serves `dist/`: a page by its address without `.html` (`/about` is `about.html`), the 404 page with status 404, no 304 for any page and `Cache-Control: no-cache` on them, `/_astro/` (hashed names) cached for good, the host's own `mime.types`, the Content-Security-Policy (see below); no gzip of its own |
+| `track`   | [`scripts/track-proxy/Dockerfile`](scripts/track-proxy/Dockerfile): `server.mjs` on distroless Node | The telemetry proxy, OTLP/gRPC to SigNoz                                                                                                                                                                                                                                                                       |
 
 Host nginx keeps the site itself (`tenants/personal-website.yaml` in lucahost/vps-gitops renders
 it): TLS, the Cloudflare gate, the shared security headers (HSTS, X-Frame-Options, nosniff,
@@ -67,9 +67,9 @@ A new external resource, an inline `<script>`/`<style>` or a new beacon target n
 change there, or the browser blocks it. `npm run guard` (`scripts/check-inline-code.mjs`) reads the
 policy from that file and fails CI and the image build on what it would block in the built HTML
 and CSS: inline code, and scripts, styles, fonts, images, media, frames, form targets and pings
-from elsewhere (`<object>` and `<embed>` at all). It does not scan the `.js` or `.svg` files, and it
-counts an absolute `https://hostettler.io/…` URL as another origin: the site is served on
-`www.hostettler.io` too, where the browser would block it.
+from elsewhere (`<object>` and `<embed>` at all), and a page not named `.html` (an `.htm`). It does
+not scan the `.js` or `.svg` files, and it counts an absolute `https://hostettler.io/…` URL as
+another origin: the site is served on `www.hostettler.io` too, where the browser would block it.
 
 ## 🚀 Getting Started
 

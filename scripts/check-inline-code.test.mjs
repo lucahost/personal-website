@@ -507,6 +507,20 @@ describe('the command', () => {
     assert.match(result.stderr, /No HTML files/)
   })
 
+  it('fails on a page not named .html, which nginx would serve unchecked', () => {
+    for (const name of [
+      'old.htm',
+      'sub/About.HTML',
+      'x.shtml',
+      'x.xhtml',
+    ]) {
+      const result = run(site(`misnamed-${name.replace(/\W/g, '-')}`, { 'index.html': GOOD_HTML, [name]: GOOD_HTML }))
+      assert.equal(result.status, 1, name)
+      assert.match(result.stderr, /Pages not named \.html: .*Name them \.html\./, name)
+      assert.ok(result.stderr.includes(path.basename(name)), name)
+    }
+  })
+
   it('fails closed on a missing directory', () => {
     const result = run(path.join(root, 'missing'))
     assert.equal(result.status, 1)

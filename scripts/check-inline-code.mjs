@@ -607,9 +607,15 @@ export function checkCss(css, policy = realPolicy()) {
   return problems
 }
 
-function filesIn(root, ext) {
+// What nginx serves as a page: deploy/web/mime.types has text/html for html, htm and shtml, and
+// application/xhtml+xml for xhtml, in any case. This check reads *.html only, and only *.html pages
+// are kept from a 304 (deploy/web/nginx.conf), so a page of the build named otherwise fails it.
+// Astro names every page .html.
+const PAGE_NAME = /\.(?:html?|shtml|xhtml)$/i
+
+function filesIn(root, matches) {
   return readdirSync(root, { recursive: true, withFileTypes: true })
-    .filter(entry => entry.isFile() && entry.name.endsWith(ext))
+    .filter(entry => entry.isFile() && matches(entry.name))
     .map(entry => path.join(entry.parentPath, entry.name))
 }
 
@@ -617,20 +623,27 @@ function filesIn(root, ext) {
  * Check every .html and .css file under a directory against the real policy.
  * @param {string} dir
  * @returns {{ htmlCount: number, problems: string[] }} problems as "file:line  what"
+ * @throws {Error} on a page not named .html (an .htm, an .HTML, …)
  */
 export function checkSite(dir) {
   if (!existsSync(dir) || !statSync(dir).isDirectory())
     return { htmlCount: 0, problems: [] }
+  const misnamed = filesIn(dir, name => PAGE_NAME.test(name) && !name.endsWith('.html'))
+  if (misnamed.length > 0) {
+    throw new Error(`Pages not named .html: ${misnamed.map(file => path.relative(process.cwd(), file)).join(', ')}. `
+      + 'nginx serves them as pages, but only .html pages are checked here and kept from a 304 '
+      + '(deploy/web/nginx.conf). Name them .html.')
+  }
   const policy = realPolicy()
   const problems = []
   const collect = (file, found) => {
     for (const { line, what } of found)
       problems.push(`${path.relative(process.cwd(), file)}:${line}  ${what}`)
   }
-  const htmlFiles = filesIn(dir, '.html')
+  const htmlFiles = filesIn(dir, name => name.endsWith('.html'))
   for (const file of htmlFiles)
     collect(file, checkHtml(readFileSync(file, 'utf8'), policy))
-  for (const file of filesIn(dir, '.css'))
+  for (const file of filesIn(dir, name => name.endsWith('.css')))
     collect(file, checkCss(readFileSync(file, 'utf8'), policy))
   return { htmlCount: htmlFiles.length, problems }
 }
