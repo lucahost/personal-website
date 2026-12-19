@@ -99,7 +99,7 @@ The site will be available at `http://localhost:4321`.
 The Astro scripts run Astro with its telemetry off (`scripts/astro.mjs`).
 
 ```bash
-# Development server with hot reload (npm start does the same)
+# Development server with hot reload
 npm run dev
 
 # Type-check (astro check) and build the site into dist/

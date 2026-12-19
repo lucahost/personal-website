@@ -6,7 +6,6 @@
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/astro.mjs dev",
-    "start": "node scripts/astro.mjs dev",
     "build": "node scripts/astro.mjs check --tsconfig site/tsconfig.json && node scripts/astro.mjs build",
     "preview": "node scripts/astro.mjs preview",
     "lint": "eslint",
