@@ -16,7 +16,7 @@
     "site:dev": "astro dev",
     "site:build": "astro check --tsconfig site/tsconfig.json && astro build",
     "site:preview": "astro preview",
-    "site:guard": "node scripts/check-inline-code.mjs dist-site"
+    "site:guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist-site"
   },
   "browserslist": {
     "production": [
@@ -59,6 +59,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "history": "^5.3.0",
+    "parse5": "^8.1.1",
+    "postcss": "^8.5.35",
     "tslib": "^2.8.1",
     "typescript": "^6.0.3",
     "vite": "^8.3.5"
