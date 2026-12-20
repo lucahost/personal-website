@@ -1,0 +1,57 @@
+---
+/**
+ * CV entries as rows, grouped as the PDF groups them: one row per employer, with its overall
+ * period in the label column, its name and its line (what it is, where, "in parallel"), then its
+ * roles beneath, each with its title, its own period and its description: a sentence, or a list
+ * of points for a longer role.
+ */
+import type { ExperienceEntry } from '../../src/types/cv'
+import { formatPeriod } from '../lib/format'
+
+interface Props {
+  entries: readonly ExperienceEntry[]
+}
+
+const { entries } = Astro.props
+
+/** The employer's line under its name, in the PDF's order: what it is, where, "in parallel" */
+function employerLine(entry: ExperienceEntry): string {
+  return [entry.context, entry.location, entry.parallel && 'in parallel'].filter(Boolean).join(' · ')
+}
+---
+
+<ul class="jobs">
+  {
+    entries.map(entry => (
+      <li class="job">
+        <span class="job-when">{formatPeriod(entry.period)}</span>
+        <div class="job-what">
+          <h3 class="job-org">{entry.company}</h3>
+          <p class="job-line">{employerLine(entry)}</p>
+          {entry.roles.map(role => (
+            <div class="role">
+              <p class="role-head">
+                <span class="role-title">{role.title}</span>
+                <span class="role-when">{formatPeriod(role.period)}</span>
+              </p>
+              {role.points
+                ? (
+                    <ul class="job-points">
+                      {role.points.map(point => <li>{point}</li>)}
+                    </ul>
+                  )
+                : <p class="job-desc">{role.description}</p>}
+              {role.link && (
+                <p class="job-desc">
+                  <a href={role.link.url} target="_blank" rel="noopener noreferrer">
+                    {role.link.label}
+                  </a>
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </li>
+    ))
+  }
+</ul>

@@ -137,10 +137,13 @@ npm run test:posts
 # images and fonts from elsewhere (it does not scan the .js or .svg files)
 npm run guard
 
-# Verify CV PDF / OG image are in sync with their sources (runs in CI)
+# Render the CV PDF and the social card in a container (needs Docker; see CV artifacts)
+npm run cv:render
+
+# Verify the CV PDF and the social card are in sync with their sources (runs in CI)
 npm run cv:check
 
-# Refresh the artifact stamp after re-rendering the CV PDF / OG image
+# Refresh the artifact stamp after re-rendering the CV PDF and the social card
 npm run cv:stamp
 ```
 
@@ -193,27 +196,54 @@ npm run cv:stamp
 
 ESLint, and so its Prettier formatting, leaves `src/content/posts/` alone: a post stays as written.
 
-## 📄 CV artifacts (PDF & OG image)
+## 📄 CV artifacts (PDF & social card)
 
-Two committed artifacts are **derived** from the CV content and rendered manually:
+Two committed artifacts are **derived** from the CV content and rendered from HTML templates:
 
-| Artifact                                     | Template                | Rendered with                             |
-| -------------------------------------------- | ----------------------- | ----------------------------------------- |
-| `public/static/media/luca-hostettler-cv.pdf` | `scripts/cv-print.html` | headless Chrome `--print-to-pdf`          |
-| `public/og-image.png`                        | `scripts/og-image.html` | headless Chrome `--screenshot` (1200×630) |
+| Artifact                                     | Template                | Rendered as                                |
+| -------------------------------------------- | ----------------------- | ------------------------------------------ |
+| `public/static/media/luca-hostettler-cv.pdf` | `scripts/cv-print.html` | one A4 page (`--print-to-pdf`)             |
+| `public/og-image-v2.png`                     | `scripts/og-image.html` | the social card, 1200×630 (`--screenshot`) |
 
 The **source of truth** for all CV content is `src/constants/cv.ts` — the live site renders it
 directly. The two templates mirror that content by hand, so whenever `cv.ts` (or a template)
-changes, both artifacts must be re-rendered.
+changes, both artifacts must be re-rendered. The card also carries the home page's lead
+(`HOME_INTRO.lead` in `src/constants/home.ts`). The old card, `public/og-image.png`, stays in
+place so that earlier shares keep their preview.
 
 CI enforces this: the **CV artifact freshness** step (`npm run cv:check`,
-`scripts/check-cv-artifacts.mjs`) hashes the three source files and fails if any changed
-since the stamp (`scripts/cv-artifacts.stamp.json`) was last refreshed.
+`scripts/check-cv-artifacts.mjs`) fails if anything the two files are rendered from changed since
+the stamp (`scripts/cv-artifacts.stamp.json`) was last refreshed:
+
+- `cv.ts`, the two templates and `home.ts`;
+- the avatar, `src/common/img/luca.png`;
+- the two `@fontsource` packages, as `package-lock.json` pins them;
+- the render setup, `scripts/cv-render-setup.mjs`: the pinned image and the Chrome commands.
 
 ### Re-rendering
 
-From the repo root (PowerShell; the templates load IBM Plex from Google Fonts, so be online —
-`--virtual-time-budget` gives the fonts time to load):
+With Docker running and `npm ci` done (both templates load the self-hosted IBM Plex from
+`node_modules/@fontsource`, so the render needs no network):
+
+```bash
+npm run cv:render
+npm run cv:stamp
+git add public/static/media/luca-hostettler-cv.pdf public/og-image-v2.png scripts/cv-artifacts.stamp.json
+```
+
+`cv:render` (`scripts/cv-render.mjs`) uses the Chromium of Microsoft's Playwright image, pinned
+by tag and digest in `scripts/cv-render-setup.mjs` (nothing is added to `package.json`). The
+container has no network, runs as a non-root user without capabilities, with 1 GB of memory, at
+most 512 processes and a 256 MB `/dev/shm`, and sees the repo read-only; a temporary directory
+is its only writable mount. The script copies nothing unless the CV is exactly one page and the
+card 1200×630. Look at both before committing. The first run pulls the image, about 3.6 GB.
+
+On a host that runs heavy jobs one at a time through a lock, such as the VPS with its `heavy`
+wrapper, run `heavy npm run cv:render`. The script doesn't call `heavy` itself, since other
+machines don't have it.
+
+Without Docker, a local Chrome takes the same flags (PowerShell, from the repo root; the
+container adds only `--no-sandbox`):
 
 ```powershell
 $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -222,20 +252,12 @@ $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
   --print-to-pdf="$PWD\public\static\media\luca-hostettler-cv.pdf" "$PWD\scripts\cv-print.html"
 
 & $chrome --headless --window-size=1200,630 --hide-scrollbars --virtual-time-budget=10000 `
-  --screenshot="$PWD\public\og-image.png" "$PWD\scripts\og-image.html"
+  --screenshot="$PWD\public\og-image-v2.png" "$PWD\scripts\og-image.html"
 ```
 
-Then eyeball both outputs (A4 page breaks in the PDF; layout of the OG card), refresh the
-stamp, and commit everything together:
-
-```bash
-npm run cv:stamp
-git add public/static/media/luca-hostettler-cv.pdf public/og-image.png scripts/cv-artifacts.stamp.json
-```
-
-> **Note:** social networks cache OG images aggressively — after deploying a new
-> `og-image.png`, re-scrape with the platform's debugger (e.g. LinkedIn Post Inspector)
-> if the preview matters right away.
+> **Note:** social networks cache preview images aggressively — after deploying a new card,
+> re-scrape with the platform's debugger (e.g. LinkedIn Post Inspector) if the preview matters
+> right away.
 
 ## 🏗️ Project Structure
 
@@ -254,9 +276,9 @@ src/
 ├── lib/                 # terminal.ts (the prompt's commands), track.ts (telemetry)
 ├── types/               # TypeScript types of the content
 └── common/img/          # The avatar and the project pictures
-public/                  # Copied as is: favicon, icons, PDFs, og-image.png, robots.txt
-scripts/                 # astro.mjs, the inline-code guard and its tests, the CV artifact check
-                         # and templates, the telemetry proxy
+public/                  # Copied as is: favicon, icons, PDFs, the social cards, robots.txt
+scripts/                 # astro.mjs, the inline-code guard and its tests, the CV templates, their
+                         # render script and artifact check, the telemetry proxy
 deploy/web/              # Dockerfile, nginx.conf and mime.types of the `web` component
 ```
 

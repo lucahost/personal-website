@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <title>Luca Hostettler — CV</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- The repo's self-hosted IBM Plex (npm ci first), so `npm run cv:render` needs no network -->
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/400.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/500.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/600.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/700.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/400.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/500.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/600.css" />
     <style>
       :root {
         --accent: #0969da; /* print-friendly blue */
@@ -156,6 +158,19 @@
         font-size: 9.8px;
         margin-top: 1px;
       }
+      /* A role's points: a small marker in the text's colour, the lines hanging after it */
+      ul.points {
+        color: var(--muted);
+        font-size: 9.8px;
+        margin-top: 1px;
+        padding-left: 10px;
+      }
+      ul.points li + li {
+        margin-top: 1px;
+      }
+      ul.points li::marker {
+        font-size: 0.75em;
+      }
       .exp-entry {
         margin-bottom: 12px;
       }
@@ -176,9 +191,9 @@
         vertical-align: middle;
       }
 
-      /* Sidebar */
+      /* Sidebar; the skill chips are tight, so that the sidebar fits the page */
       .skill-group {
-        margin-bottom: 9px;
+        margin-bottom: 6px;
       }
       .skill-key {
         font-family: 'IBM Plex Mono', monospace;
@@ -189,13 +204,13 @@
       .chips {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: 3px;
       }
       .chip {
         background: var(--bg-soft);
         border: 1px solid var(--line);
         border-radius: 5px;
-        padding: 1.5px 6px;
+        padding: 0.5px 5px;
         font-size: 8.8px;
       }
       .edu {
@@ -214,27 +229,32 @@
         color: var(--muted);
         font-size: 8.8px;
       }
-      ul.list {
-        list-style: none;
-      }
-      ul.list li {
-        position: relative;
-        padding-left: 12px;
-        margin-bottom: 3px;
-        font-size: 9.6px;
-      }
-      ul.list li::before {
-        content: '▹';
-        position: absolute;
-        left: 0;
+      .mil-org {
+        font-family: 'IBM Plex Mono', monospace;
         color: var(--accent);
+        font-size: 8.8px;
+        margin-bottom: 3px;
+      }
+      /* Tighter than Education, so the section fits the sidebar */
+      .military .edu {
+        margin-bottom: 5px;
+      }
+      .military .deg {
+        line-height: 1.35;
+      }
+      .military .meta {
+        line-height: 1.4;
+      }
+      /* Certifications and languages, one line each */
+      p.line {
+        font-size: 9.6px;
       }
     </style>
   </head>
   <body>
     <header>
       <div class="name">Luca Hostettler</div>
-      <div class="role">Engineering Leader · Platforms &amp; Frameworks</div>
+      <div class="role">Engineering Manager · Framework team in logistics</div>
       <div class="contact">
         <span>Zürich, Switzerland</span>
         <span><span class="mono">luca@hostettler.io</span></span>
@@ -243,9 +263,9 @@
         <span>hostettler.io</span>
       </div>
       <div class="summary">
-        Engineering leader in Zürich, building the internal frameworks and APIs other product teams build on at Digitec
-        Galaxus, Switzerland’s largest online retailer — shaped around what each team actually needs to ship. I care
-        about scalable architecture, pragmatic delivery, and lifting the people around me.
+        Engineering manager in Zürich. I lead the framework team of the logistics area at Digitec Galaxus, Switzerland’s
+        largest online retailer. We build the frameworks other product teams build on, clear roadblocks and remove
+        technical debt. I care about pragmatic delivery, resilient architecture and growing the people around me.
       </div>
     </header>
 
@@ -264,26 +284,41 @@
 
             <div class="role-block lead">
               <div class="role-head">
-                <span class="role-title">Teamleader Software Engineering</span>
-                <span class="role-when mono">Jun 2025 — Present</span>
+                <span class="role-title">Engineering Manager</span>
+                <span class="role-when mono">May 2025 — Present</span>
               </div>
-              <div class="role-desc">
-                Built and lead a team building the core frameworks and internal APIs other engineering teams depend on,
-                and drive adoption of AI tooling across the engineering organisation. Own hiring, mentoring and
-                technical direction.
-              </div>
+              <ul class="points">
+                <li>
+                  Lead the framework team of our logistics area since its start: we build the frameworks and internal
+                  APIs the area’s feature teams build on.
+                </li>
+                <li>Took over components no team owned and turned them into products.</li>
+                <li>Own hiring, onboarding and each engineer’s development plan.</li>
+                <li>
+                  Set the team’s rhythm: a shared vision and mission, quarterly goals owned by team members, stakeholder
+                  reviews about every three weeks and a yearly roadmap.
+                </li>
+                <li>
+                  Own the area’s focus on AI-assisted engineering, and am one of six people drafting how proven AI agent
+                  workflows become standard for all teams.
+                </li>
+              </ul>
             </div>
 
             <div class="role-block">
               <div class="role-head">
                 <span class="role-title">Senior Software Engineer</span>
-                <span class="role-when mono">Aug 2024 — Jun 2025</span>
+                <span class="role-when mono">Aug 2024 — May 2025</span>
               </div>
-              <div class="role-desc">
-                Product-responsible for the logistics warehouse-transfer domain — enabling in-store pickup and
-                orchestrating truck departures within tight delivery windows. Designed resilient, scalable services
-                integrated with core ERP processes.
-              </div>
+              <ul class="points">
+                <li>
+                  Solution architect for an automated pallet buffer in our main logistics centre: wrote the
+                  implementation concept, took it through the architecture board and worked with the external suppliers
+                  through testing. It went live in August 2025.
+                </li>
+                <li>Scrum Master of my team alongside.</li>
+                <li>Product-responsible for the warehouse-transfer domain.</li>
+              </ul>
             </div>
 
             <div class="role-block">
@@ -292,8 +327,8 @@
                 <span class="role-when mono">Feb 2023 — Aug 2024</span>
               </div>
               <div class="role-desc">
-                Joined the new last-mile team “Firefly” and helped build “Flash Delivery”, the same-day delivery option
-                now reaching 55% of Swiss customers.
+                Joined a new last-mile team and helped build the same-day delivery option now reaching 55% of Swiss
+                households.
               </div>
             </div>
           </div>
@@ -309,13 +344,18 @@
                 <span class="role-title">Software Engineer (Full-stack)</span>
                 <span class="role-when mono">8 years</span>
               </div>
-              <div class="role-desc">
-                Designed, built and maintained customer-facing and internal applications across the full stack. Built
-                ISE IntranetAdmin — a rule-based user & group synchronisation product, originally my HF diploma project
-                — now shipped to 20+ schools and keeping 50,000+ users in sync across school management software and
-                Entra ID or on-prem AD. Also led delivery of a multi-tenant ticketing platform for education-sector
-                clients with CRM integration, and mentored apprentices.
-              </div>
+              <ul class="points">
+                <li>Designed, built and maintained customer-facing and internal applications across the full stack.</li>
+                <li>
+                  Built ISE IntranetAdmin, a rule-based user and group synchronisation product that began as my HF
+                  diploma project. It now runs at 20+ schools and keeps 50,000+ users in sync across school management
+                  software and Entra ID or on-prem AD.
+                </li>
+                <li>
+                  Led delivery of a multi-tenant ticketing platform for education-sector clients, with CRM integration.
+                </li>
+                <li>Mentored apprentices.</li>
+              </ul>
               <a class="mono" href="https://www.iseag.ch/loesungen/ise-intranetadmin/" style="font-size: 8.4px"
                 >ise-intranetadmin ↗</a
               >
@@ -342,35 +382,20 @@
 
           <div class="exp-entry">
             <div class="company">
-              <span class="org">ABB</span>
-              <span class="when mono">Aug 2012 — Dec 2014</span>
+              <span class="org">libs — Industrielle Berufslehren Schweiz</span>
+              <span class="when mono">Aug 2011 — Dec 2014</span>
             </div>
-            <div class="context">Global technology & engineering group · Zürich HQ</div>
+            <div class="context">
+              Training association of the Swiss industry · apprenticeship, placed at ABB, Zürich
+            </div>
             <div class="role-block">
               <div class="role-head">
-                <span class="role-title">Application Developer</span>
-                <span class="role-when mono">2.5 years</span>
+                <span class="role-title">Apprentice Application Developer at ABB</span>
+                <span class="role-when mono">3 yrs 4 mos</span>
               </div>
               <div class="role-desc">
-                Built and maintained “ABB Inside”, the company intranet, and supported the global trainee programme.
-              </div>
-            </div>
-          </div>
-
-          <div class="exp-entry">
-            <div class="company">
-              <span class="org">Swiss Armed Forces<span class="tag">in parallel</span></span>
-              <span class="when mono">Mar 2016 — Jul 2026</span>
-            </div>
-            <div class="context">Concurrent leadership commitment · Switzerland</div>
-            <div class="role-block">
-              <div class="role-head">
-                <span class="role-title">Specialist Officer (Captain), Signals</span>
-                <span class="role-when mono">Mar 2016 — Jul 2026</span>
-              </div>
-              <div class="role-desc">
-                Deputy operations chief (S3) for a battalion. Planned and led operations involving 300+ personnel,
-                coordinated the staff cell and ran brigade-level exercises.
+                Four-year apprenticeship as an application developer. Built and maintained the ABB company intranet and
+                supported the global trainee programme. Completed the apprenticeship at ISE AG in 2015.
               </div>
             </div>
           </div>
@@ -381,6 +406,15 @@
       <aside>
         <section>
           <h2>Skills</h2>
+          <div class="skill-group">
+            <div class="skill-key">leadership</div>
+            <div class="chips">
+              <span class="chip">Team leadership</span><span class="chip">Hiring and onboarding</span
+              ><span class="chip">People development</span><span class="chip">Goals and roadmap planning</span
+              ><span class="chip">Stakeholder management</span><span class="chip">Cross-team enablement</span
+              ><span class="chip">Workshops and teaching</span><span class="chip">AI-assisted engineering</span>
+            </div>
+          </div>
           <div class="skill-group">
             <div class="skill-key">architecture</div>
             <div class="chips">
@@ -412,14 +446,6 @@
             </div>
           </div>
           <div class="skill-group">
-            <div class="skill-key">leadership</div>
-            <div class="chips">
-              <span class="chip">Team leadership</span><span class="chip">Hiring</span
-              ><span class="chip">Mentoring</span><span class="chip">Scrum</span
-              ><span class="chip">Stakeholder management</span><span class="chip">AI-assisted engineering</span>
-            </div>
-          </div>
-          <div class="skill-group">
             <div class="skill-key">foundations</div>
             <div class="chips">
               <span class="chip">Data Science</span><span class="chip">Network analysis</span
@@ -436,7 +462,7 @@
             <div class="meta">2020 — 2023 · Top 5% of cohort · Thesis: “Quantitative Analysis of Graph Metrics”</div>
           </div>
           <div class="edu">
-            <div class="deg">Dipl. Techniker HF, Software Development</div>
+            <div class="deg">Dipl. Techniker HF Software Development, Professional Bachelor</div>
             <div class="school">Juventus Schulen Zürich</div>
             <div class="meta">
               2017 — 2020 · Top of class (5.66 / 6) · Diploma project: “Rule-based User & Group Synchronisation” (ISE
@@ -445,22 +471,30 @@
           </div>
         </section>
 
+        <section class="military">
+          <h2>Military service</h2>
+          <div class="mil-org">Swiss Armed Forces · Militia service</div>
+          <div class="edu">
+            <div class="deg">Specialist Officer (Captain), Signal Intelligence</div>
+            <div class="meta">
+              2019 — Jul 2026 · Deputy operations chief (S3) of a battalion, its chief for one year. Planned training
+              operations and refresher courses for 300+ personnel.
+            </div>
+          </div>
+          <div class="edu">
+            <div class="deg">Sergeant Major (Technical)</div>
+            <div class="meta">2016 — 2019 · Led about 20 signals analysts.</div>
+          </div>
+        </section>
+
         <section>
           <h2>Certifications</h2>
-          <ul class="list">
-            <li>ISTQB Certified Tester</li>
-            <li>Business English Certificate B2</li>
-            <li>SVF Team / Group Leadership</li>
-          </ul>
+          <p class="line">ISTQB Certified Tester · Business English Certificate B2 · SVF Team / Group Leadership</p>
         </section>
 
         <section>
           <h2>Languages</h2>
-          <ul class="list">
-            <li>German — native</li>
-            <li>English — professional</li>
-            <li>French</li>
-          </ul>
+          <p class="line">German (native), English (professional), French</p>
         </section>
       </aside>
     </div>

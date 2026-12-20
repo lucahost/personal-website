@@ -13,9 +13,9 @@ export const CV_URL = '/static/media/luca-hostettler-cv.pdf'
 /** Hero / intro copy */
 export const PROFILE = {
   name: 'Luca Hostettler',
-  role: 'Engineering Leader · Platforms & Frameworks',
+  role: 'Engineering Manager · Framework team in logistics',
   tagline: 'Designing resilient systems at scale — and growing the engineers who build them.',
-  summary: 'Engineering leader in Zürich, building the internal frameworks and APIs other product teams build on at Digitec Galaxus, Switzerland’s largest online retailer — shaped around what each team actually needs to ship. I care about scalable architecture, pragmatic delivery, and lifting the people around me.',
+  summary: 'Engineering manager in Zürich. I lead the framework team of the logistics area at Digitec Galaxus, Switzerland’s largest online retailer. We build the frameworks other product teams build on, clear roadblocks and remove technical debt. I care about pragmatic delivery, resilient architecture and growing the people around me.',
   // Rendered as an editor-style code comment — relaxed, still professional.
   flavor: '// chaotic good — fueled by coffee & code',
   location: 'Zürich, Switzerland',
@@ -27,19 +27,35 @@ export const PROFILE = {
  */
 export const HIGHLIGHTS: readonly Highlight[] = [
   {
-    id: 'team',
+    id: 'framework-team',
     segments: [
-      { text: 'Founded and grew ' },
-      { text: 'a new platform & frameworks team', em: true },
-      { text: ' — hiring, onboarding and setting its technical direction.' },
+      { text: 'Started the framework team in our logistics area with two people in 2025 and ' },
+      { text: 'grew it to six', em: true },
+      { text: ', including an apprentice; a seventh joins in March 2027.' },
     ],
   },
   {
-    id: 'ai-adoption',
+    id: 'ai-enabling',
     segments: [
-      { text: 'Drove ' },
-      { text: 'AI-assisted engineering adoption', em: true },
-      { text: ' across my area, with a hands-on workshop and the change management behind it.' },
+      { text: 'Founded ' },
+      { text: 'the area’s AI enabling group', em: true },
+      { text: ' in 2026, and with it ran area-wide surveys and three workshops for all logistics feature teams.' },
+    ],
+  },
+  {
+    id: 'componentization',
+    segments: [
+      { text: 'Led the work with five feature teams that met our area’s componentization target and ' },
+      { text: 'retired a legacy monolith', em: true },
+      { text: '.' },
+    ],
+  },
+  {
+    id: 'learning-hour',
+    segments: [
+      { text: 'Co-organise the Learning Hour, a fortnightly tech talk for all of product development, since 2024: ' },
+      { text: 'about 45 sessions', em: true },
+      { text: ' so far, with 33 to 52 attendees each in 2024.' },
     ],
   },
   {
@@ -51,13 +67,6 @@ export const HIGHLIGHTS: readonly Highlight[] = [
     ],
   },
   {
-    id: 'tenure',
-    segments: [
-      { text: '10+ years', em: true },
-      { text: ' shipping production software, from full-stack apps to logistics platforms.' },
-    ],
-  },
-  {
     id: 'military',
     segments: [
       { text: 'Planned and led military operations involving ' },
@@ -65,19 +74,9 @@ export const HIGHLIGHTS: readonly Highlight[] = [
       { text: ' as a specialist officer.' },
     ],
   },
-  {
-    id: 'intranet-admin',
-    segments: [
-      { text: 'Built a rule-based user & group sync product now running at ' },
-      { text: '20+ schools', em: true },
-      { text: ' and keeping ' },
-      { text: '50,000+ users', em: true },
-      { text: ' in sync.' },
-    ],
-  },
 ]
 
-/** Work experience, most recent first */
+/** Work experience, most recent first (military service is MILITARY_SERVICE, below) */
 export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
     id: 'digitec-galaxus',
@@ -88,19 +87,29 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: true,
     roles: [
       {
-        title: 'Teamleader Software Engineering',
-        period: 'Jun 2025 — Present',
-        description: 'Built and lead a team building the core frameworks and internal APIs other engineering teams depend on, and drive adoption of AI tooling across the engineering organisation. Own hiring, mentoring and technical direction.',
+        title: 'Engineering Manager',
+        period: 'May 2025 — Present',
+        points: [
+          'Lead the framework team of our logistics area since its start: we build the frameworks and internal APIs the area’s feature teams build on.',
+          'Took over components no team owned and turned them into products.',
+          'Own hiring, onboarding and each engineer’s development plan.',
+          'Set the team’s rhythm: a shared vision and mission, quarterly goals owned by team members, stakeholder reviews about every three weeks and a yearly roadmap.',
+          'Own the area’s focus on AI-assisted engineering, and am one of six people drafting how proven AI agent workflows become standard for all teams.',
+        ],
       },
       {
         title: 'Senior Software Engineer',
-        period: 'Aug 2024 — Jun 2025',
-        description: 'Product-responsible for the logistics warehouse-transfer domain — enabling in-store pickup and orchestrating truck departures within tight delivery windows. Designed resilient, scalable services integrated with core ERP processes.',
+        period: 'Aug 2024 — May 2025',
+        points: [
+          'Solution architect for an automated pallet buffer in our main logistics centre: wrote the implementation concept, took it through the architecture board and worked with the external suppliers through testing. It went live in August 2025.',
+          'Scrum Master of my team alongside.',
+          'Product-responsible for the warehouse-transfer domain.',
+        ],
       },
       {
         title: 'Software Engineer',
         period: 'Feb 2023 — Aug 2024',
-        description: 'Joined the new last-mile team "Firefly" and helped build "Flash Delivery", the same-day delivery option now reaching 55% of Swiss customers.',
+        description: 'Joined a new last-mile team and helped build the same-day delivery option now reaching 55% of Swiss households.',
       },
     ],
   },
@@ -114,7 +123,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       {
         title: 'Software Engineer (Full-stack)',
         period: '8 years',
-        description: 'Designed, built and maintained customer-facing and internal applications across the full stack. Built ISE IntranetAdmin — a rule-based user & group synchronisation product, originally my HF diploma project — now shipped to 20+ schools and keeping 50,000+ users in sync across school management software and Entra ID or on-prem AD. Also led delivery of a multi-tenant ticketing platform for education-sector clients with CRM integration, and mentored apprentices.',
+        points: [
+          'Designed, built and maintained customer-facing and internal applications across the full stack.',
+          'Built ISE IntranetAdmin, a rule-based user and group synchronisation product that began as my HF diploma project. It now runs at 20+ schools and keeps 50,000+ users in sync across school management software and Entra ID or on-prem AD.',
+          'Led delivery of a multi-tenant ticketing platform for education-sector clients, with CRM integration.',
+          'Mentored apprentices.',
+        ],
         link: { label: 'ise-intranetadmin', url: 'https://www.iseag.ch/loesungen/ise-intranetadmin/' },
       },
     ],
@@ -135,38 +149,63 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     ],
   },
   {
-    id: 'abb',
-    company: 'ABB',
-    context: 'Global technology & engineering group',
-    location: 'Zürich HQ',
-    period: 'Aug 2012 — Dec 2014',
+    id: 'libs',
+    company: 'libs — Industrielle Berufslehren Schweiz',
+    context: 'Training association of the Swiss industry',
+    location: 'apprenticeship, placed at ABB, Zürich',
+    period: 'Aug 2011 — Dec 2014',
     roles: [
       {
-        title: 'Application Developer',
-        period: '2.5 years',
-        description: 'Built and maintained "ABB Inside", the company intranet, and supported the global trainee programme.',
-      },
-    ],
-  },
-  {
-    id: 'swiss-armed-forces',
-    company: 'Swiss Armed Forces',
-    context: 'Concurrent leadership commitment',
-    location: 'Switzerland',
-    period: 'Mar 2016 — Jul 2026',
-    parallel: true,
-    roles: [
-      {
-        title: 'Specialist Officer (Captain), Signals',
-        period: 'Mar 2016 — Jul 2026',
-        description: 'Deputy operations chief (S3) for a battalion. Planned and led operations involving 300+ personnel, coordinated the staff cell and ran brigade-level exercises.',
+        title: 'Apprentice Application Developer at ABB',
+        period: '3 yrs 4 mos',
+        description: 'Four-year apprenticeship as an application developer. Built and maintained the ABB company intranet and supported the global trainee programme. Completed the apprenticeship at ISE AG in 2015.',
       },
     ],
   },
 ]
 
-/** Skills, grouped under monospace keys (icons assigned per group in the Skills component) */
+/**
+ * Military service, shown on its own after education (the PDF's sidebar, the About page's own
+ * section), not among the jobs
+ */
+export const MILITARY_SERVICE: ExperienceEntry = {
+  id: 'swiss-armed-forces',
+  company: 'Swiss Armed Forces',
+  context: 'Militia service',
+  location: 'Switzerland',
+  period: 'Mar 2016 — Jul 2026',
+  roles: [
+    {
+      title: 'Specialist Officer (Captain), Signal Intelligence',
+      period: '2019 — Jul 2026',
+      description: 'Deputy operations chief (S3) of a battalion, its chief for one year. Planned training operations and refresher courses for 300+ personnel.',
+    },
+    {
+      title: 'Sergeant Major (Technical)',
+      period: '2016 — 2019',
+      description: 'Led about 20 signals analysts.',
+    },
+  ],
+}
+
+/**
+ * Skills, grouped under monospace keys (icons assigned per group in the Skills component).
+ * Leadership first, then architecture, then the technology groups.
+ */
 export const SKILLS: readonly SkillGroup[] = [
+  {
+    key: 'leadership',
+    items: [
+      'Team leadership',
+      'Hiring and onboarding',
+      'People development',
+      'Goals and roadmap planning',
+      'Stakeholder management',
+      'Cross-team enablement',
+      'Workshops and teaching',
+      'AI-assisted engineering',
+    ],
+  },
   {
     key: 'architecture',
     items: [
@@ -207,17 +246,6 @@ export const SKILLS: readonly SkillGroup[] = [
     items: ['React', 'TypeScript', 'Next.js'],
   },
   {
-    key: 'leadership',
-    items: [
-      'Team leadership',
-      'Hiring',
-      'Mentoring',
-      'Scrum',
-      'Stakeholder management',
-      'AI-assisted engineering',
-    ],
-  },
-  {
     key: 'foundations',
     items: ['Data Science', 'Network analysis', 'Testing (ISTQB)'],
   },
@@ -235,7 +263,7 @@ export const EDUCATION: readonly EducationEntry[] = [
   {
     id: 'juventus',
     school: 'Juventus Schulen Zürich',
-    degree: 'Dipl. Techniker HF, Software Development',
+    degree: 'Dipl. Techniker HF Software Development, Professional Bachelor',
     period: '2017 — 2020',
     detail: 'Graduated top of class · 5.66 / 6 · Diploma project: "Rule-based User & Group Synchronisation" (ISE IntranetAdmin)',
   },

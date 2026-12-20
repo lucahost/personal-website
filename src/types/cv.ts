@@ -3,14 +3,19 @@
  * @module types/cv
  */
 
-/** A single role held within a company (companies can have a progression of roles) */
-export interface Role {
+/**
+ * A single role held within a company (companies can have a progression of roles). It is told
+ * either as a sentence or two (`description`) or, when it is longer, as a list of `points`.
+ */
+export type Role = {
   title: string
   period: string
-  description: string
   /** Optional external link to a product or result of this role */
   link?: { label: string, url: string }
-}
+} & (
+  | { description: string, points?: never }
+  | { points: readonly string[], description?: never }
+)
 
 /** An experience entry: one company, one or more roles */
 export interface ExperienceEntry {
@@ -22,7 +27,7 @@ export interface ExperienceEntry {
   period: string
   /** Marks a currently-held position */
   current?: boolean
-  /** Marks a concurrent / parallel commitment (e.g. militia service) */
+  /** Marks a commitment held alongside another job (shown as "in parallel") */
   parallel?: boolean
   roles: readonly Role[]
 }

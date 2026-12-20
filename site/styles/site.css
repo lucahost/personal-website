@@ -354,7 +354,8 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
-/* Experience, and key-value rows (skills, education): a label column, then the text */
+/* Experience and military service (one row per employer), and key-value rows (skills,
+   education): a label column, then the text */
 .job,
 .kv {
   display: grid;
@@ -385,19 +386,72 @@ h2 {
   margin: 0;
 }
 
-.job-title {
+.job-org {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.job-line {
+  color: var(--pebble);
+}
+
+/* An employer's roles beneath its name: the title and its own period, then the description */
+.role {
+  max-width: 37.5em;
+  margin-top: 12px;
+}
+
+.job-what .role-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 16px;
+}
+
+.role-title {
   font-weight: 500;
 }
 
-.job-org {
-  color: var(--pebble);
-}
-
-.job-what .job-desc {
-  max-width: 40em;
-  margin-top: 3px;
+.role-when {
   color: var(--pebble);
   font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.job-what .job-desc,
+.job-points {
+  max-width: 40em;
+  margin-top: 2px;
+  color: var(--pebble);
+  font-size: 15px;
+}
+
+/* A longer role's points: a small disc in the text's colour (as in the PDF; a list nested in
+   .jobs would get a circle by default), the lines hanging after it */
+.job-points {
+  margin-bottom: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.job-points li + li {
+  margin-top: 3px;
+}
+
+.job-points li::marker {
+  font-size: 0.8em;
+}
+
+.kv-title {
+  font-weight: 500;
+}
+
+.kv-sub {
+  color: var(--pebble);
 }
 
 .kv-detail {
@@ -574,5 +628,14 @@ h2 {
   .job,
   .kv {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone a role's period goes under its title, so a long title keeps the full width */
+  .job-what .role-head {
+    display: block;
+  }
+
+  .role-when {
+    display: block;
   }
 }
