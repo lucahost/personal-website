@@ -208,13 +208,17 @@ Two committed artifacts are **derived** from the CV content and rendered from HT
 The **source of truth** for all CV content is `src/constants/cv.ts` — the live site renders it
 directly. The two templates mirror that content by hand, so whenever `cv.ts` (or a template)
 changes, both artifacts must be re-rendered. The card also carries the home page's lead
-(`HOME_INTRO.lead` in `src/constants/home.ts`), which the check below leaves out: re-render after
-changing that sentence too. The old card, `public/og-image.png`, stays in place so that earlier
-shares keep their preview.
+(`HOME_INTRO.lead` in `src/constants/home.ts`). The old card, `public/og-image.png`, stays in
+place so that earlier shares keep their preview.
 
 CI enforces this: the **CV artifact freshness** step (`npm run cv:check`,
-`scripts/check-cv-artifacts.mjs`) hashes the three source files and fails if any changed
-since the stamp (`scripts/cv-artifacts.stamp.json`) was last refreshed.
+`scripts/check-cv-artifacts.mjs`) fails if anything the two files are rendered from changed since
+the stamp (`scripts/cv-artifacts.stamp.json`) was last refreshed:
+
+- `cv.ts`, the two templates and `home.ts`;
+- the avatar, `src/common/img/luca.png`;
+- the two `@fontsource` packages, as `package-lock.json` pins them;
+- the render setup, `scripts/cv-render-setup.mjs`: the pinned image and the Chrome commands.
 
 ### Re-rendering
 
@@ -228,11 +232,15 @@ git add public/static/media/luca-hostettler-cv.pdf public/og-image-v2.png script
 ```
 
 `cv:render` (`scripts/cv-render.mjs`) uses the Chromium of Microsoft's Playwright image, pinned
-by tag and digest (nothing is added to `package.json`). The container has no network, runs as a
-non-root user without capabilities and with 1 GB of memory, and sees the repo read-only; a
-temporary directory is its only writable mount. The script copies nothing unless the CV is
-exactly one page and the card 1200×630. Look at both before committing. The first run pulls the
-image, about 3.6 GB.
+by tag and digest in `scripts/cv-render-setup.mjs` (nothing is added to `package.json`). The
+container has no network, runs as a non-root user without capabilities, with 1 GB of memory, at
+most 512 processes and a 256 MB `/dev/shm`, and sees the repo read-only; a temporary directory
+is its only writable mount. The script copies nothing unless the CV is exactly one page and the
+card 1200×630. Look at both before committing. The first run pulls the image, about 3.6 GB.
+
+On a host that runs heavy jobs one at a time through a lock, such as the VPS with its `heavy`
+wrapper, run `heavy npm run cv:render`. The script doesn't call `heavy` itself, since other
+machines don't have it.
 
 Without Docker, a local Chrome takes the same flags (PowerShell, from the repo root; the
 container adds only `--no-sandbox`):

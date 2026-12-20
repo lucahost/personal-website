@@ -4,13 +4,14 @@
  *   npm run cv:render     # then: npm run cv:stamp, and commit the two files with the stamp
  *
  * Needs Docker and the repo's node_modules (both templates load the self-hosted IBM Plex
- * files from @fontsource, so the container runs without network). The image is Microsoft's
- * Playwright image, pinned by tag and digest, and only its Chromium is used. The container
- * runs as a non-root user with no capabilities and 1 GB of memory; the repo is mounted
- * read-only and a temporary directory is its only writable mount.
+ * files from @fontsource, so the container runs without network). The image and the Chrome
+ * commands are in scripts/cv-render-setup.mjs. The container runs as a non-root user with no
+ * capabilities, 1 GB of memory, at most 512 processes and a 256 MB /dev/shm for Chrome; the
+ * repo is mounted read-only and a temporary directory is its only writable mount.
  *
- * Chrome gets the same flags as the manual commands in README.md, plus --no-sandbox:
- * Chrome's own sandbox needs namespaces that a container without capabilities can't create.
+ * On a host that runs heavy jobs one at a time through a lock, such as the VPS with its `heavy`
+ * wrapper, run it as `heavy npm run cv:render`. The script doesn't call `heavy` itself, since
+ * other machines don't have it.
  */
 
 import { spawnSync } from 'node:child_process'
@@ -19,23 +20,12 @@ import os from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
+import { IMAGE, RENDER } from './cv-render-setup.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-const IMAGE
-  = 'mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199'
-
 const PDF = 'public/static/media/luca-hostettler-cv.pdf'
 const CARD = 'public/og-image-v2.png'
-
-// One shell script inside the container: find the image's Chromium, then the two manual commands.
-const RENDER = `set -e
-chrome=$(ls -d /ms-playwright/chromium-*/chrome-linux64/chrome | head -n 1)
-"$chrome" --headless --no-sandbox --no-pdf-header-footer --virtual-time-budget=10000 \\
-  --print-to-pdf=/out/cv.pdf file:///repo/scripts/cv-print.html
-"$chrome" --headless --no-sandbox --window-size=1200,630 --hide-scrollbars --virtual-time-budget=10000 \\
-  --screenshot=/out/card.png file:///repo/scripts/og-image.html
-`
 
 function fail(message) {
   console.error(`✖ ${message}`)
@@ -48,6 +38,14 @@ function pdfPageCount(file) {
   return match
     ? Number(match[1])
     : Number.NaN
+}
+
+/**
+ * A bind mount for --mount, which Docker reads as CSV: the source is quoted (a quote doubled),
+ * so a path with a comma or a space stays one field.
+ */
+function bindMount(source, target, extra = '') {
+  return `--mount=type=bind,"source=${source.replaceAll('"', '""')}",target=${target}${extra}`
 }
 
 /** A PNG's width and height sit in its IHDR chunk, at bytes 16 to 23. */
@@ -75,13 +73,15 @@ const docker = spawnSync('docker', [
   '--network=none',
   `--user=${user}`,
   '--memory=1g',
+  '--pids-limit=512',
+  '--shm-size=256m',
   '--cap-drop=ALL',
   '--security-opt=no-new-privileges',
   '--read-only',
   '--tmpfs=/tmp',
   '--env=HOME=/tmp',
-  `--mount=type=bind,source=${root},target=/repo,readonly`,
-  `--mount=type=bind,source=${out},target=/out`,
+  bindMount(root, '/repo', ',readonly'),
+  bindMount(out, '/out'),
   IMAGE,
   'sh',
   '-c',
