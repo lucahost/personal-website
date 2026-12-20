@@ -1,6 +1,6 @@
 {
-  "src/constants/cv.ts": "1b0e8c6568ac15086a1e2289ffd5d4fdde47951c0832e6222a351d33bb7a432a",
-  "scripts/cv-print.html": "03f14ec884268945b9583edbd06f36940b173da185dd461e41ccad95acfca913",
+  "src/constants/cv.ts": "a4e7b2ceb580acf724dc27484ee77e939ca7d9334c9817f37038a9980ab41155",
+  "scripts/cv-print.html": "b6cb8db6097cb59641321b2c7b2f92f39803b6e34bdb949e6e7af7a5cc8aab00",
   "scripts/og-image.html": "36cc811657f2397cc644d8fb3a30b923ba9e6bfce946af3cd521a9c87a75bc2c",
   "src/constants/home.ts": "2de37169195b6d732b43e588ab41f33c4ade551c9b7a6d2710860b5f96510182",
   "src/common/img/luca.png": "208c9fd5d41df76f2b001c455bc2f5ac75eb8ae9c063f55d016e67c17bc52530",

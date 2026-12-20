@@ -87,14 +87,24 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     current: true,
     roles: [
       {
-        title: 'Teamleader Software Engineering',
+        title: 'Engineering Manager',
         period: 'May 2025 — Present',
-        description: 'Lead the framework team of our logistics area since its start: we build the frameworks and internal APIs the area’s feature teams build on, and took over components no team owned to turn them into products. I own hiring, onboarding and each engineer’s development plan, and set the team’s rhythm: a shared vision and mission, quarterly goals owned by team members, stakeholder reviews about every three weeks and a yearly roadmap. I also own the area’s focus on AI-assisted engineering, and I am one of six people drafting how proven AI agent workflows become standard for all teams.',
+        points: [
+          'Lead the framework team of our logistics area since its start: we build the frameworks and internal APIs the area’s feature teams build on.',
+          'Took over components no team owned and turned them into products.',
+          'Own hiring, onboarding and each engineer’s development plan.',
+          'Set the team’s rhythm: a shared vision and mission, quarterly goals owned by team members, stakeholder reviews about every three weeks and a yearly roadmap.',
+          'Own the area’s focus on AI-assisted engineering, and am one of six people drafting how proven AI agent workflows become standard for all teams.',
+        ],
       },
       {
         title: 'Senior Software Engineer',
         period: 'Aug 2024 — May 2025',
-        description: 'Solution architect for an automated pallet buffer in our main logistics centre: wrote the implementation concept, took it through the architecture board and worked with the external suppliers through testing. It went live in August 2025. Scrum Master of my team alongside, and product-responsible for the warehouse-transfer domain.',
+        points: [
+          'Solution architect for an automated pallet buffer in our main logistics centre: wrote the implementation concept, took it through the architecture board and worked with the external suppliers through testing. It went live in August 2025.',
+          'Scrum Master of my team alongside.',
+          'Product-responsible for the warehouse-transfer domain.',
+        ],
       },
       {
         title: 'Software Engineer',
@@ -113,7 +123,12 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       {
         title: 'Software Engineer (Full-stack)',
         period: '8 years',
-        description: 'Designed, built and maintained customer-facing and internal applications across the full stack. Built ISE IntranetAdmin — a rule-based user & group synchronisation product, originally my HF diploma project — now shipped to 20+ schools and keeping 50,000+ users in sync across school management software and Entra ID or on-prem AD. Also led delivery of a multi-tenant ticketing platform for education-sector clients with CRM integration, and mentored apprentices.',
+        points: [
+          'Designed, built and maintained customer-facing and internal applications across the full stack.',
+          'Built ISE IntranetAdmin, a rule-based user and group synchronisation product that began as my HF diploma project. It now runs at 20+ schools and keeps 50,000+ users in sync across school management software and Entra ID or on-prem AD.',
+          'Led delivery of a multi-tenant ticketing platform for education-sector clients, with CRM integration.',
+          'Mentored apprentices.',
+        ],
         link: { label: 'ise-intranetadmin', url: 'https://www.iseag.ch/loesungen/ise-intranetadmin/' },
       },
     ],
@@ -134,16 +149,16 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
     ],
   },
   {
-    id: 'abb',
-    company: 'ABB',
-    context: 'Global technology & engineering group',
-    location: 'Zürich HQ',
-    period: 'Aug 2012 — Dec 2014',
+    id: 'libs',
+    company: 'libs — Industrielle Berufslehren Schweiz',
+    context: 'Training association of the Swiss industry',
+    location: 'apprenticeship, placed at ABB, Zürich',
+    period: 'Aug 2011 — Dec 2014',
     roles: [
       {
-        title: 'Application Developer',
-        period: '2.5 years',
-        description: 'Built and maintained "ABB Inside", the company intranet, and supported the global trainee programme.',
+        title: 'Apprentice Application Developer at ABB',
+        period: '3 yrs 4 mos',
+        description: 'Four-year apprenticeship as an application developer. Built and maintained the ABB company intranet and supported the global trainee programme. Completed the apprenticeship at ISE AG in 2015.',
       },
     ],
   },

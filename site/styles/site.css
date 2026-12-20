@@ -422,11 +422,28 @@ h2 {
   white-space: nowrap;
 }
 
-.job-what .job-desc {
+.job-what .job-desc,
+.job-points {
   max-width: 40em;
   margin-top: 2px;
   color: var(--pebble);
   font-size: 15px;
+}
+
+/* A longer role's points: a small disc in the text's colour (as in the PDF; a list nested in
+   .jobs would get a circle by default), the lines hanging after it */
+.job-points {
+  margin-bottom: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.job-points li + li {
+  margin-top: 3px;
+}
+
+.job-points li::marker {
+  font-size: 0.8em;
 }
 
 .kv-title {

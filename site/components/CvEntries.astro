@@ -2,7 +2,8 @@
 /**
  * CV entries as rows, grouped as the PDF groups them: one row per employer, with its overall
  * period in the label column, its name and its line (what it is, where, "in parallel"), then its
- * roles beneath, each with its title, its own period and its description.
+ * roles beneath, each with its title, its own period and its description: a sentence, or a list
+ * of points for a longer role.
  */
 import type { ExperienceEntry } from '../../src/types/cv'
 import { formatPeriod } from '../lib/format'
@@ -33,7 +34,13 @@ function employerLine(entry: ExperienceEntry): string {
                 <span class="role-title">{role.title}</span>
                 <span class="role-when">{formatPeriod(role.period)}</span>
               </p>
-              <p class="job-desc">{role.description}</p>
+              {role.points
+                ? (
+                    <ul class="job-points">
+                      {role.points.map(point => <li>{point}</li>)}
+                    </ul>
+                  )
+                : <p class="job-desc">{role.description}</p>}
               {role.link && (
                 <p class="job-desc">
                   <a href={role.link.url} target="_blank" rel="noopener noreferrer">
