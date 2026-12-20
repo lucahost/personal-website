@@ -1,7 +1,8 @@
 /**
  * Copy of the home page (site/pages/index.astro).
  * Kept out of cv.ts on purpose: cv.ts is the source of the CV PDF and the OG image, and any change
- * there means re-rendering both (npm run cv:check). Nothing here is part of the CV.
+ * there means re-rendering both (npm run cv:check). Nothing here is part of the CV, but the social
+ * card (scripts/og-image.html) repeats the lead: after changing it, run npm run cv:render.
  * @module constants/home
  */
 

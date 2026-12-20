@@ -14,11 +14,12 @@ export const SITE = {
   themeColor: '#f1f0ea',
   twitter: '@luca_host',
   /**
-   * The social preview card (public/og-image.png), rendered from scripts/og-image.html, which
-   * mirrors cv.ts. Its alt text says what the card shows: the name and the role line.
+   * The social preview card (public/og-image-v2.png), rendered by `npm run cv:render` from
+   * scripts/og-image.html, which mirrors cv.ts and the home page's lead. Its alt text names the
+   * card's subject: the name and the role line. The old public/og-image.png stays for earlier shares.
    */
   ogImage: {
-    path: '/og-image.png',
+    path: '/og-image-v2.png',
     width: 1200,
     height: 630,
     alt: `${PROFILE.name} — ${PROFILE.role}`,

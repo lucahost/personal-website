@@ -3,12 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <title>Luca Hostettler — CV</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- The repo's self-hosted IBM Plex (npm ci first), so `npm run cv:render` needs no network -->
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/400.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/500.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/600.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/700.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/400.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/500.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-mono/600.css" />
     <style>
       :root {
         --accent: #0969da; /* print-friendly blue */

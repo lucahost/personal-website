@@ -1,10 +1,12 @@
 /**
  * Guard against silent CV-artifact drift.
  *
- * public/static/media/luca-hostettler-cv.pdf and public/og-image.png are
- * rendered manually with headless Chrome from scripts/cv-print.html and
- * scripts/og-image.html, whose content must mirror src/constants/cv.ts
- * (the source of truth). See "CV artifacts" in README.md.
+ * public/static/media/luca-hostettler-cv.pdf and public/og-image-v2.png are
+ * rendered by `npm run cv:render` (scripts/cv-render.mjs, headless Chrome in a
+ * container) from scripts/cv-print.html and scripts/og-image.html, whose
+ * content must mirror src/constants/cv.ts (the source of truth). The card also
+ * carries the home page's lead from src/constants/home.ts, which this check
+ * leaves out on purpose (see there). See "CV artifacts" in README.md.
  *
  * This script fails CI when any of those source files change without the
  * stamp being refreshed — i.e. without the artifacts having been
@@ -62,8 +64,9 @@ if (stale.length > 0) {
     console.error(`    ${f}`)
   console.error(
     '\n  The CV PDF and OG image are derived from these files.'
-    + '\n  Re-render them (see "CV artifacts" in README.md), then run'
-    + '\n\n    npm run cv:stamp'
+    + '\n  Re-render them, then refresh the stamp:'
+    + '\n\n    npm run cv:render'
+    + '\n    npm run cv:stamp'
     + '\n\n  and commit the artifacts together with the updated stamp.',
   )
   process.exit(1)

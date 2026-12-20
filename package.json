@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist",
     "test:posts": "node --test scripts/posts.test.mjs",
+    "cv:render": "node scripts/cv-render.mjs",
     "cv:check": "node scripts/check-cv-artifacts.mjs",
     "cv:stamp": "node scripts/check-cv-artifacts.mjs --update"
   },

@@ -2,13 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- The social card (1200 × 630), in the site's look. Rendered by `npm run cv:render` to public/og-image-v2.png.
+         Platforms show it at about 550 px wide, so: few words, large type. -->
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/500.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/ibm-plex-sans/600.css" />
     <style>
+      /* The site's tokens (site/styles/tokens.css) */
+      :root {
+        --egg: #f1f0ea;
+        --shell: #fafaf7;
+        --ink: #23241f;
+        --pebble: #66675f;
+        --line: #dcdbd2;
+        --yolk: #f2b705;
+      }
       * {
         margin: 0;
         padding: 0;
@@ -20,121 +27,84 @@
         height: 630px;
       }
       body {
-        position: relative;
         overflow: hidden;
-        background-color: #0d1117;
-        background-image:
-          radial-gradient(circle at 78% -10%, rgba(88, 166, 255, 0.22), transparent 50%),
-          radial-gradient(circle at 100% 100%, rgba(86, 212, 221, 0.12), transparent 45%),
-          radial-gradient(rgba(255, 255, 255, 0.05) 1.2px, transparent 1.2px);
-        background-size:
-          auto,
-          auto,
-          28px 28px;
-        color: #e6edf3;
-        font-family: 'IBM Plex Sans', sans-serif;
-      }
-      .frame {
-        position: absolute;
-        inset: 0;
-        padding: 72px 80px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
+        padding: 76px 88px 72px;
+        background: var(--egg);
+        color: var(--ink);
+        font-family: 'IBM Plex Sans', sans-serif;
       }
-      .prompt {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 24px;
-        color: #8b949e;
-        margin-bottom: 26px;
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
       }
-      .prompt .sigil {
-        color: #58a6ff;
+      /* The site's header: the yolk dot and the name */
+      .site {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1.2;
       }
-      .name {
-        font-weight: 700;
-        font-size: 96px;
-        line-height: 1;
-        letter-spacing: -0.025em;
-        margin-bottom: 26px;
+      .yolk {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--yolk);
       }
       .role {
-        font-family: 'IBM Plex Mono', monospace;
-        font-weight: 600;
+        margin: 8px 0 0 40px;
         font-size: 30px;
-        background: linear-gradient(135deg, #58a6ff 0%, #56d4dd 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 34px;
-      }
-      .tagline {
         font-weight: 500;
-        font-size: 34px;
-        line-height: 1.32;
-        color: #c9d1d9;
-        max-width: 760px;
+        line-height: 1.3;
+        color: var(--pebble);
       }
-      .avatar-ring {
-        position: absolute;
-        top: 64px;
-        right: 80px;
-        width: 132px;
-        height: 132px;
-        border-radius: 50%;
-        padding: 4px;
-        background: linear-gradient(135deg, #58a6ff 0%, #56d4dd 100%);
-      }
-      .avatar-ring img {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: cover;
+      /* The home page's avatar */
+      .avatar {
         display: block;
-        background: #0d1117;
+        flex: none;
+        width: 152px;
+        height: 152px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--shell);
+        object-fit: cover;
       }
-      .footer {
-        position: absolute;
-        left: 80px;
-        bottom: 60px;
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 22px;
-        color: #8b949e;
-        display: flex;
-        gap: 18px;
-        align-items: center;
+      /* The home page's lead, one sentence per line */
+      .lead {
+        font-size: 44px;
+        font-weight: 500;
+        line-height: 1.28;
+        letter-spacing: -0.014em;
       }
-      .footer .dot {
-        color: #30363d;
+      .lead span {
+        display: block;
+        text-wrap: balance;
       }
-      .footer .site {
-        color: #58a6ff;
-      }
-      .bar {
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: 8px;
-        background: linear-gradient(90deg, #58a6ff 0%, #56d4dd 100%);
+      .url {
+        font-size: 30px;
+        font-weight: 500;
+        color: var(--pebble);
       }
     </style>
   </head>
   <body>
-    <div class="avatar-ring">
-      <img src="../src/common/img/luca.png" alt="" />
-    </div>
-    <div class="frame">
-      <div class="prompt"><span class="sigil">~$</span> whoami</div>
-      <div class="name">Luca Hostettler</div>
-      <div class="role">Engineering Manager · Framework team in logistics</div>
-      <div class="tagline">Designing resilient systems at scale — and growing the engineers who build them.</div>
-    </div>
-    <div class="footer">
-      <span class="site">hostettler.io</span>
-      <span class="dot">·</span>
-      <span>Zürich, Switzerland</span>
-    </div>
-    <div class="bar"></div>
+    <header>
+      <div>
+        <div class="site"><span class="yolk"></span>Luca Hostettler</div>
+        <div class="role">Engineering Manager · Framework team in logistics</div>
+      </div>
+      <img class="avatar" src="../src/common/img/luca.png" alt="" />
+    </header>
+    <p class="lead">
+      <span>Engineering manager at Digitec Galaxus in Zürich.</span>
+      <span>We build the frameworks other teams build on.</span>
+    </p>
+    <div class="url">hostettler.io</div>
   </body>
 </html>
