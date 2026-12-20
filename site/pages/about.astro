@@ -1,8 +1,9 @@
 ---
 /**
  * The About page, read from src/constants/cv.ts as it is (the CV PDF and the OG image mirror the
- * same file): a standfirst, the CV download, then highlights, experience, skills, education and
- * credentials, and languages, all as text rows.
+ * same file): a standfirst, the CV download, then highlights, experience (roles grouped under
+ * their employer, as in the PDF), skills, education and credentials, military service, and
+ * languages, all as text rows.
  */
 import {
   CREDENTIALS,
@@ -11,8 +12,10 @@ import {
   EXPERIENCE,
   HIGHLIGHTS,
   LANGUAGES,
+  MILITARY_SERVICE,
   SKILLS,
 } from '../../src/constants/cv'
+import CvEntries from '../components/CvEntries.astro'
 import Base from '../layouts/Base.astro'
 import { formatPeriod } from '../lib/format'
 import { SITE } from '../lib/site'
@@ -24,26 +27,6 @@ const STANDFIRST
 function groupLabel(key: string): string {
   return key.charAt(0).toUpperCase() + key.slice(1)
 }
-
-// One row per role. The company's place and what it is go on its first (newest) row; a company
-// with a single role shows the company's dates, which are exact where the role's are a duration
-const jobs = EXPERIENCE.flatMap((entry) => {
-  const period = entry.roles.length === 1
-    ? entry.period
-    : undefined
-  const firstOrg = [`${entry.company}, ${entry.location}`, entry.context, entry.parallel && 'in parallel']
-    .filter(Boolean)
-    .join(' · ')
-  return entry.roles.map((role, index) => ({
-    when: formatPeriod(period ?? role.period),
-    title: role.title,
-    org: index === 0
-      ? firstOrg
-      : entry.company,
-    description: role.description,
-    link: role.link,
-  }))
-})
 ---
 
 <Base title={`About — ${SITE.name}`} description={STANDFIRST}>
@@ -71,27 +54,7 @@ const jobs = EXPERIENCE.flatMap((entry) => {
 
   <section class="block" aria-labelledby="experience-heading">
     <h2 id="experience-heading">Experience</h2>
-    <ul class="jobs">
-      {
-        jobs.map(job => (
-          <li class="job">
-            <span class="job-when">{job.when}</span>
-            <div class="job-what">
-              <p class="job-title">{job.title}</p>
-              <p class="job-org">{job.org}</p>
-              <p class="job-desc">{job.description}</p>
-              {job.link && (
-                <p class="job-desc">
-                  <a href={job.link.url} target="_blank" rel="noopener noreferrer">
-                    {job.link.label}
-                  </a>
-                </p>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <CvEntries entries={EXPERIENCE} />
   </section>
 
   <section class="block" aria-labelledby="skills-heading">
@@ -116,7 +79,8 @@ const jobs = EXPERIENCE.flatMap((entry) => {
           <div class="kv">
             <dt>{formatPeriod(entry.period)}</dt>
             <dd>
-              <p>{entry.degree}, {entry.school}</p>
+              <p class="kv-title">{entry.degree}</p>
+              <p class="kv-sub">{entry.school}</p>
               {entry.detail && <p class="kv-detail">{entry.detail}</p>}
             </dd>
           </div>
@@ -129,10 +93,15 @@ const jobs = EXPERIENCE.flatMap((entry) => {
     </dl>
   </section>
 
+  <section class="block" aria-labelledby="military-heading">
+    <h2 id="military-heading">Military service</h2>
+    <CvEntries entries={[MILITARY_SERVICE]} />
+  </section>
+
   <section class="block" aria-labelledby="languages-heading">
     <h2 id="languages-heading">Languages</h2>
     <ul class="plain">
-      {LANGUAGES.map(language => <li>{language}</li>)}
+      <li>{LANGUAGES.join(', ')}</li>
     </ul>
   </section>
 </Base>

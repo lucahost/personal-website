@@ -1,5 +1,10 @@
 {
-  "src/constants/cv.ts": "a8263ae7db87ae63b4174da7894a1f65a0ee68c2a28f4130b80446855c40676e",
-  "scripts/cv-print.html": "52cf58bcea630330c9a9bcfa0ef79f43b0f01ceaf8a800a4d38426f65cd05814",
-  "scripts/og-image.html": "36cc811657f2397cc644d8fb3a30b923ba9e6bfce946af3cd521a9c87a75bc2c"
+  "src/constants/cv.ts": "1b0e8c6568ac15086a1e2289ffd5d4fdde47951c0832e6222a351d33bb7a432a",
+  "scripts/cv-print.html": "03f14ec884268945b9583edbd06f36940b173da185dd461e41ccad95acfca913",
+  "scripts/og-image.html": "36cc811657f2397cc644d8fb3a30b923ba9e6bfce946af3cd521a9c87a75bc2c",
+  "src/constants/home.ts": "2de37169195b6d732b43e588ab41f33c4ade551c9b7a6d2710860b5f96510182",
+  "src/common/img/luca.png": "208c9fd5d41df76f2b001c455bc2f5ac75eb8ae9c063f55d016e67c17bc52530",
+  "scripts/cv-render-setup.mjs": "daec42a1e9585f731bb79c1e6153329b3f61cc21b94eb9d1e8837350e8c4eb37",
+  "@fontsource/ibm-plex-sans": "5.3.1 sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==",
+  "@fontsource/ibm-plex-mono": "5.3.2 sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w=="
 }

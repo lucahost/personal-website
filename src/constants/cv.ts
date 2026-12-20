@@ -76,7 +76,7 @@ export const HIGHLIGHTS: readonly Highlight[] = [
   },
 ]
 
-/** Work experience, most recent first */
+/** Work experience, most recent first (military service is MILITARY_SERVICE, below) */
 export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
     id: 'digitec-galaxus',
@@ -147,27 +147,31 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       },
     ],
   },
-  {
-    id: 'swiss-armed-forces',
-    company: 'Swiss Armed Forces',
-    context: 'Militia service',
-    location: 'Switzerland',
-    period: 'Mar 2016 — Jul 2026',
-    parallel: true,
-    roles: [
-      {
-        title: 'Specialist Officer (Captain), Signal Intelligence',
-        period: '2019 — Jul 2026',
-        description: 'Deputy operations chief (S3) for a battalion, and its operations chief for one year. Planned and organised training operations and whole annual refresher courses for 300+ personnel, ran brigade-level exercises, and gathered feedback on new electronic warfare systems.',
-      },
-      {
-        title: 'Sergeant Major (Technical)',
-        period: '2016 — 2019',
-        description: 'Led about 20 signals analysts: trained and supervised them on operations.',
-      },
-    ],
-  },
 ]
+
+/**
+ * Military service, shown on its own after education (the PDF's sidebar, the About page's own
+ * section), not among the jobs
+ */
+export const MILITARY_SERVICE: ExperienceEntry = {
+  id: 'swiss-armed-forces',
+  company: 'Swiss Armed Forces',
+  context: 'Militia service',
+  location: 'Switzerland',
+  period: 'Mar 2016 — Jul 2026',
+  roles: [
+    {
+      title: 'Specialist Officer (Captain), Signal Intelligence',
+      period: '2019 — Jul 2026',
+      description: 'Deputy operations chief (S3) of a battalion, its chief for one year. Planned training operations and refresher courses for 300+ personnel.',
+    },
+    {
+      title: 'Sergeant Major (Technical)',
+      period: '2016 — 2019',
+      description: 'Led about 20 signals analysts.',
+    },
+  ],
+}
 
 /**
  * Skills, grouped under monospace keys (icons assigned per group in the Skills component).

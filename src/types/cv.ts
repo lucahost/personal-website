@@ -22,7 +22,7 @@ export interface ExperienceEntry {
   period: string
   /** Marks a currently-held position */
   current?: boolean
-  /** Marks a concurrent / parallel commitment (e.g. militia service) */
+  /** Marks a commitment held alongside another job (shown as "in parallel") */
   parallel?: boolean
   roles: readonly Role[]
 }

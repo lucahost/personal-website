@@ -216,20 +216,25 @@
         color: var(--muted);
         font-size: 8.8px;
       }
-      ul.list {
-        list-style: none;
-      }
-      ul.list li {
-        position: relative;
-        padding-left: 12px;
-        margin-bottom: 3px;
-        font-size: 9.6px;
-      }
-      ul.list li::before {
-        content: '▹';
-        position: absolute;
-        left: 0;
+      .mil-org {
+        font-family: 'IBM Plex Mono', monospace;
         color: var(--accent);
+        font-size: 8.8px;
+        margin-bottom: 3px;
+      }
+      /* Tighter than Education, so the section fits the sidebar */
+      .military .edu {
+        margin-bottom: 5px;
+      }
+      .military .deg {
+        line-height: 1.35;
+      }
+      .military .meta {
+        line-height: 1.4;
+      }
+      /* Certifications and languages, one line each under the experience */
+      p.line {
+        font-size: 9.6px;
       }
     </style>
   </head>
@@ -362,32 +367,16 @@
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="exp-entry">
-            <div class="company">
-              <span class="org">Swiss Armed Forces<span class="tag">in parallel</span></span>
-              <span class="when mono">Mar 2016 — Jul 2026</span>
-            </div>
-            <div class="context">Militia service · Switzerland</div>
-            <div class="role-block">
-              <div class="role-head">
-                <span class="role-title">Specialist Officer (Captain), Signal Intelligence</span>
-                <span class="role-when mono">2019 — Jul 2026</span>
-              </div>
-              <div class="role-desc">
-                Deputy operations chief (S3) for a battalion, and its operations chief for one year. Planned and
-                organised training operations and whole annual refresher courses for 300+ personnel, ran brigade-level
-                exercises, and gathered feedback on new electronic warfare systems.
-              </div>
-            </div>
-            <div class="role-block">
-              <div class="role-head">
-                <span class="role-title">Sergeant Major (Technical)</span>
-                <span class="role-when mono">2016 — 2019</span>
-              </div>
-              <div class="role-desc">Led about 20 signals analysts: trained and supervised them on operations.</div>
-            </div>
-          </div>
+        <section>
+          <h2>Certifications</h2>
+          <p class="line">ISTQB Certified Tester · Business English Certificate B2 · SVF Team / Group Leadership</p>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <p class="line">German (native), English (professional), French</p>
         </section>
       </main>
 
@@ -460,22 +449,20 @@
           </div>
         </section>
 
-        <section>
-          <h2>Certifications</h2>
-          <ul class="list">
-            <li>ISTQB Certified Tester</li>
-            <li>Business English Certificate B2</li>
-            <li>SVF Team / Group Leadership</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2>Languages</h2>
-          <ul class="list">
-            <li>German — native</li>
-            <li>English — professional</li>
-            <li>French</li>
-          </ul>
+        <section class="military">
+          <h2>Military service</h2>
+          <div class="mil-org">Swiss Armed Forces · Militia service</div>
+          <div class="edu">
+            <div class="deg">Specialist Officer (Captain), Signal Intelligence</div>
+            <div class="meta">
+              2019 — Jul 2026 · Deputy operations chief (S3) of a battalion, its chief for one year. Planned training
+              operations and refresher courses for 300+ personnel.
+            </div>
+          </div>
+          <div class="edu">
+            <div class="deg">Sergeant Major (Technical)</div>
+            <div class="meta">2016 — 2019 · Led about 20 signals analysts.</div>
+          </div>
         </section>
       </aside>
     </div>
