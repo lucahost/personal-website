@@ -3,8 +3,7 @@
 .github
 node_modules
 dist
-# The new site's build output and Astro's generated types; the build makes its own
-dist-site
+# Astro's generated types; the build makes its own
 .astro
 coverage
 *.log*

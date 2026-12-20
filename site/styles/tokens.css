@@ -1,4 +1,4 @@
-/* Design tokens of the new site. Contrast figures are against --egg. */
+/* Design tokens of the site. Contrast figures are against --egg. */
 :root {
   --egg: #f1f0ea; /* the page */
   --shell: #fafaf7; /* raised surfaces: the avatar, the terminal */

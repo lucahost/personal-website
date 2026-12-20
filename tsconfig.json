@@ -1,7 +1,8 @@
 {
+  // `tsc --noEmit` (npm run typecheck, and CI): src/, the data and the code the site shares. The
+  // site itself is type-checked by `astro check` (site/tsconfig.json) in `npm run build`.
   "compilerOptions": {
     "target": "ESNext",
-    "jsx": "react-jsx",
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "useDefineForClassFields": true,
     "module": "ESNext",
@@ -16,6 +17,5 @@
     "isolatedModules": true,
     "skipLibCheck": true
   },
-  "references": [{ "path": "./tsconfig.node.json" }],
   "include": ["src"]
 }

@@ -1,5 +1,5 @@
 /**
- * How the new site writes the periods it reads from the data.
+ * How the site writes the periods it reads from the data.
  * @module site/lib/format
  */
 

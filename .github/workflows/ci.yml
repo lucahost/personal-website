@@ -14,7 +14,7 @@ on:
         type: boolean
 
 # Least privilege: these jobs run third-party code at new versions (npm ci with
-# install scripts, eslint, tsc, vite), including on Renovate PRs. Nothing here
+# install scripts, eslint, tsc, astro), including on Renovate PRs. Nothing here
 # writes to the repo; dependency-review-action only reads the dependency graph.
 permissions:
   contents: read
@@ -57,28 +57,25 @@ jobs:
       - name: ESLint code quality
         run: npm run lint
 
-      - name: Build application
+      # The site (site/, astro.config.mjs): astro check type-checks it, astro build writes dist/,
+      # as the Dockerfile builds it.
+      - name: Build site
         run: npm run build
         env:
           NODE_ENV: production
-
-      # The new site (site/, astro.config.mjs), built next to the SPA until the switch-over;
-      # nothing deploys dist-site/ yet. astro check type-checks it, the guard fails on inline
-      # code the Content-Security-Policy would block.
-      - name: Build new site
-        run: npm run site:build
-        env:
           ASTRO_TELEMETRY_DISABLED: 1
 
-      - name: New site has no inline code (CSP)
-        run: npm run site:guard
+      # The guard's own tests, then the guard over dist/: it fails on what the
+      # Content-Security-Policy (deploy/web/nginx.conf) would block in the built HTML and CSS.
+      - name: Site has no inline code (CSP)
+        run: npm run guard
 
       - name: Bundle size analysis
         run: |
           echo "📦 Bundle Analysis:"
           du -sh dist/
           echo "\n🗂️ Asset Breakdown:"
-          find dist/assets -name '*.js' -o -name '*.css' | head -10 | xargs ls -lah
+          find dist/_astro -name '*.js' -o -name '*.css' | head -10 | xargs ls -lah
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7

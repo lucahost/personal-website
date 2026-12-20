@@ -5,8 +5,5 @@
 
 export type {
   Project,
-  ProjectCardProps,
   ProjectCategory,
-  ProjectCounts,
-  ProjectFiltersProps,
 } from './project'

@@ -2,9 +2,9 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'astro/config'
 
 /**
- * src/constants/projects.ts imports a picture for every project (the SPA's cards show them). No
+ * src/constants/projects.ts imports a picture for every project (the SPA's cards showed them). No
  * page of this site shows one, but Astro emits every image that's imported: one file per project,
- * about 450 KB in dist-site/_astro, that nothing links to. In this build each of those imports is an
+ * about 450 KB in dist/_astro, that nothing links to. In this build each of those imports is an
  * empty string instead, which is also the type the data declares (`image: string`). A page that
  * shows the pictures has to drop this plugin and import them as Astro images.
  */
@@ -31,19 +31,18 @@ function withoutProjectImages() {
   }
 }
 
-// The new site (site/), built next to the SPA until the switch-over: `npm run site:build` writes
-// dist-site/, which nothing deploys yet. The production build (`npm run build`, dist/) is the SPA.
+// The site (site/): `npm run build` writes dist/, which deploy/web/Dockerfile serves with nginx.
 //
 // The Content-Security-Policy (deploy/web/nginx.conf) admits no inline code: no <script> without
 // src (JSON-LD data blocks aside), no <style>, no style="" attribute. The settings marked CSP keep
-// the build within it; `npm run site:guard` (scripts/check-inline-code.mjs) checks the output.
+// the build within it; `npm run guard` (scripts/check-inline-code.mjs) checks the output.
 // Astro's own `security.csp` stays off: its <meta> policy would apply on top of the header and
 // block the scripts Cloudflare injects with the header's nonce.
 export default defineConfig({
   site: 'https://hostettler.io',
   srcDir: './site',
   publicDir: './public',
-  outDir: './dist-site',
+  outDir: './dist',
   // /projects, not /projects/: pages are written as projects.html, and the URLs keep today's shape
   trailingSlash: 'never',
   build: {

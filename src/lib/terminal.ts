@@ -1,7 +1,7 @@
 /**
- * The terminal prompt's commands, shared by the SPA (components/home/TerminalEasterEgg.tsx) and
- * the new site (site/client/terminal.ts). `help` lists the commands so the rickroll is
- * discoverable but opt-in; unknown input gets a cheeky reply rather than an ambush redirect.
+ * The terminal prompt's commands (site/client/terminal.ts), as the SPA had them. `help` lists the
+ * commands so the rickroll is discoverable but opt-in; unknown input gets a cheeky reply rather
+ * than an ambush redirect.
  * @module lib/terminal
  */
 

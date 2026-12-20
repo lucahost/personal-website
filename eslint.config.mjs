@@ -1,8 +1,7 @@
 import antfu from '@antfu/eslint-config'
 
 export default antfu({
-  react: true,
-  // The new site's .astro files (site/); off by default in antfu's config, which would skip them
+  // The site's .astro files (site/); off by default in antfu's config, which would skip them
   astro: true,
   formatters: {
     /**

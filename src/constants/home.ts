@@ -1,5 +1,5 @@
 /**
- * Copy of the new site's home page (site/pages/index.astro).
+ * Copy of the home page (site/pages/index.astro).
  * Kept out of cv.ts on purpose: cv.ts is the source of the CV PDF and the OG image, and any change
  * there means re-rendering both (npm run cv:check). Nothing here is part of the CV.
  * @module constants/home

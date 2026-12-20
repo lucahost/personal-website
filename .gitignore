@@ -9,14 +9,11 @@ _SpecRunner.html
 __benchmarks__
 build/
 dist/
-# the new site (astro.config.mjs): its build and the types Astro generates
-dist-site/
+# the types Astro generates
 .astro/
 remote-repo/
 coverage/
 .module-cache
-fixtures/dom/public/react-dom.js
-fixtures/dom/public/react.js
 test/the-files-to-test.generated.js
 *.log*
 chrome-user-data
