@@ -1,11 +1,14 @@
 ---
 /**
  * Every page's frame: the <head> (title, description, canonical URL, social preview, structured
- * data), the header bar, <main> and the footer. Stylesheets and fonts are bundled files only.
+ * data, the feed once there is a post), the header bar, <main> and the footer. Stylesheets and
+ * fonts are bundled files only.
  */
+import type { SocialImage } from '../lib/site'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
-import { SITE } from '../lib/site'
+import { hasPosts } from '../lib/posts'
+import { SITE, SITE_CARD } from '../lib/site'
 import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-sans/500.css'
 import '@fontsource/ibm-plex-sans/600.css'
@@ -22,16 +25,38 @@ interface Props {
   jsonLd?: Record<string, unknown>
   /** For the 404 page: kept out of search results, and without a canonical URL */
   noindex?: boolean
+  /**
+   * Kept out of search results, with its canonical URL: a draft's page (only in dev and
+   * build:drafts), and /writing until there is a post
+   */
+  unlisted?: boolean
+  /** The social preview's title, if not the page's (a post: its title alone) */
+  socialTitle?: string
+  /** The social preview's image, if not the site's card */
+  image?: SocialImage
+  /** A post's dates and tags, for the article: tags of the social preview */
+  article?: { published: Date, modified?: Date, tags: readonly string[] }
 }
 
-const { title, description, ogType = 'website', jsonLd, noindex = false } = Astro.props
+const {
+  title,
+  description,
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+  unlisted = false,
+  socialTitle = title,
+  image = SITE_CARD,
+  article,
+} = Astro.props
 // With build.format 'file', a page's URL during the build is its file (/index.html,
 // /projects.html); the public URL is without it (/, /projects), as nginx will serve it
 const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/'
 const canonical = new URL(path, Astro.site).href
-const ogImage = new URL(SITE.ogImage.path, Astro.site).href
 // `<` escaped, so no text in the data can close the <script> element early
 const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
+// No page points readers at an empty feed: the link comes with the first post
+const showFeed = await hasPosts()
 ---
 
 <!doctype html>
@@ -42,26 +67,33 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || unlisted) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" />
+    {showFeed && <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Writing`} href="/rss.xml" />}
     <meta name="theme-color" content={SITE.themeColor} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content={String(SITE.ogImage.width)} />
-    <meta property="og:image:height" content={String(SITE.ogImage.height)} />
-    <meta property="og:image:alt" content={SITE.ogImage.alt} />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
+    {/* The author's profile: the home page, whose og:type is profile */}
+    {article && <meta property="article:author" content={new URL('/', SITE.url).href} />}
+    {article?.tags.map(tag => <meta property="article:tag" content={tag} />)}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content={SITE.twitter} />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={image.url} />
+    <meta name="twitter:image:alt" content={image.alt} />
 
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>

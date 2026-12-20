@@ -1,0 +1,56 @@
+---
+/**
+ * A post: one column of about 65 characters a line, the body in IBM Plex Serif, headings in Plex
+ * Sans and code in Plex Mono (mock-up: site-direction-eggshell-a1.html, the article view). The
+ * serif and the article's styles are imported here only, so the other pages don't load them.
+ */
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { blogPostingJsonLd, formatDay, getPosts, isoDay, postImage, readingMinutes } from '../../lib/posts'
+import { SITE } from '../../lib/site'
+import '@fontsource/ibm-plex-serif/400.css'
+import '@fontsource/ibm-plex-serif/400-italic.css'
+import '@fontsource/ibm-plex-serif/600.css'
+import '@fontsource/ibm-plex-mono/600.css'
+import '../../styles/article.css'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { title, description, date, updated, draft, tags } = post.data
+const { Content } = await render(post)
+const image = await postImage(post)
+const minutes = readingMinutes(post.body)
+---
+
+<Base
+  title={`${title} — ${SITE.name}`}
+  socialTitle={title}
+  description={description}
+  ogType="article"
+  image={image}
+  article={{ published: date, modified: updated, tags }}
+  jsonLd={blogPostingJsonLd(post, image)}
+  unlisted={draft}
+>
+  <article class="article">
+    <header class="article-head">
+      <h1>{title}</h1>
+      {draft && <p class="article-draft">Draft: not published, and built only in dev and build:drafts</p>}
+      {/* One line, so no space comes before the commas: 14 January 2027, updated …, 6 minute read */}
+      <p class="article-meta"><time datetime={isoDay(date)}>{formatDay(date)}</time>{updated && <>, updated <time datetime={isoDay(updated)}>{formatDay(updated)}</time></>}, {minutes} minute read</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="article-end">
+      <a href="/writing">All posts</a>
+    </p>
+  </article>
+</Base>

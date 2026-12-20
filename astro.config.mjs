@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { satteri } from '@astrojs/markdown-satteri'
 import { defineConfig } from 'astro/config'
 
 /**
@@ -31,6 +32,35 @@ function withoutProjectImages() {
   }
 }
 
+/**
+ * CSP: Sätteri, Astro's Markdown processor, writes a table column's alignment (|:--:|, |--:|) as
+ * style="text-align: …" on every cell, which style-src blocks. This writes it as a class instead
+ * (align-left, align-center, align-right), which site/styles/article.css aligns. Any other style
+ * stays, and the guard reports it.
+ */
+function tableAlignmentAsClass() {
+  return {
+    name: 'table-alignment-as-class',
+    element: {
+      filter: ['th', 'td'],
+      visit(node, ctx) {
+        const style = node.properties?.style
+        const align = typeof style === 'string' && /^text-align: (left|center|right);?$/.exec(style.trim())?.[1]
+        if (!align)
+          return
+        const classes = node.properties.className ?? []
+        ctx.setProperty(node, 'style', null)
+        ctx.setProperty(node, 'className', [
+          ...(Array.isArray(classes)
+            ? classes
+            : [classes]),
+          `align-${align}`,
+        ])
+      },
+    },
+  }
+}
+
 // The site (site/): `npm run build` writes dist/, which deploy/web/Dockerfile serves with nginx.
 //
 // The Content-Security-Policy (deploy/web/nginx.conf) admits no inline code: no <script> without
@@ -51,6 +81,17 @@ export default defineConfig({
     inlineStylesheets: 'never',
   },
   devToolbar: { enabled: false },
+  markdown: {
+    processor: satteri({
+      hastPlugins: [
+        tableAlignmentAsClass(),
+      ],
+    }),
+    // CSP: Prism marks code with classes only (<span class="token keyword">), which the article's
+    // stylesheet colours (site/styles/article.css). Shiki, the default, writes style="color:…"
+    // on every token, which style-src blocks.
+    syntaxHighlight: 'prism',
+  },
   vite: {
     plugins: [
       withoutProjectImages(),

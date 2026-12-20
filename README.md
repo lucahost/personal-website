@@ -12,9 +12,14 @@ terminal prompt and the projects filter.
 
 ## ✨ Features
 
-- **Static pages**: Home, About (the CV), Projects and a 404 page, each a plain HTML file with its
-  own title, description and social preview (and, but for the 404 page, a canonical URL); a
-  sitemap and `robots.txt`
+- **Static pages**: Home, About (the CV), Projects, Writing and a 404 page, each a plain HTML file
+  with its own title, description and social preview (and, but for the 404 page, a canonical URL);
+  a sitemap and `robots.txt`
+- **✍️ Writing**: posts in plain Markdown (`src/content/posts/`, see
+  [How to publish a post](#-how-to-publish-a-post)), listed at `/writing` and, the three
+  newest, on the home page, with an RSS feed at `/rss.xml`. The first post turns the section on:
+  the nav's Writing item, the feed link in every page's head and in the footer, and `/writing` in
+  search results and the sitemap. Until then `/writing` says the first posts are on their way
 - **Little JavaScript**: two small bundled scripts, for the projects filter and the terminal
   prompt. Without JavaScript the filter and the prompt stay hidden and every project shows
 - **🎮 Easter Egg**: a terminal prompt at the end of the home page (try `help`)
@@ -25,8 +30,10 @@ terminal prompt and the projects filter.
 
 ## 🛠️ Tech Stack
 
-- **Astro 7** (static output) and **TypeScript**, plain CSS, IBM Plex Sans and Mono self-hosted
-  through `@fontsource`
+- **Astro 7** (static output) and **TypeScript**, plain CSS, IBM Plex Sans, Mono and Serif (the
+  posts only) self-hosted through `@fontsource`
+- **Markdown** for the posts: an Astro content collection (`site/content.config.ts`), rendered by
+  Astro's Sätteri with Prism highlighting
 - **ESLint** (`@antfu/eslint-config`, with Astro and the HTML/CSS/Markdown formatters),
   `astro check` and `tsc` for type checking
 - **GitHub Actions** for CI, the security audit and the deploy to the VPS cluster (k3s + Flux on the
@@ -58,7 +65,9 @@ repository knows what the build loads:
   scripts it injects (bot detection, Web Analytics). That nonce is why no page is ever answered with
   a 304.
 - **Styles and fonts:** from `'self'` only (the bundled stylesheet and the self-hosted IBM Plex);
-  no `'unsafe-inline'`.
+  no `'unsafe-inline'`. That is why the code in a post is highlighted with Prism's classes (Astro's
+  default, Shiki, writes inline styles) and why a table column's alignment becomes a class
+  (`astro.config.mjs`).
 - **Images:** from `'self'` and `data:`.
 - **`connect-src`:** `'self'` and `https://hostettler.io/track`.
 - **Nothing else:** no plugins, no `<base>`, no framing.
@@ -108,11 +117,20 @@ npm run build
 # Serve dist/ locally
 npm run preview
 
+# Build the site with the posts marked draft into dist-drafts/, then serve it (production never
+# builds them; `npm run dev` shows them too)
+npm run build:drafts
+npm run preview:drafts
+
 # Type-check src/ (the data and the shared code)
 npm run typecheck
 
 # Run ESLint code quality checks
 npm run lint
+
+# Test the rules on the posts: each case (an unknown front matter key, a date that isn't a real
+# day or is ahead, a file name that isn't an address) through astro sync (runs in CI)
+npm run test:posts
 
 # Test the inline-code guard, then run it over dist/ (runs in CI): it fails on what the
 # Content-Security-Policy would block in the HTML and CSS, such as inline scripts or styles, or
@@ -125,6 +143,55 @@ npm run cv:check
 # Refresh the artifact stamp after re-rendering the CV PDF / OG image
 npm run cv:stamp
 ```
+
+## 📝 How to publish a post
+
+1. **The file:** `src/content/posts/<name>.md`, or `src/content/posts/<name>/index.md` with the
+   post's images beside it. The name is the address (`src/content/posts/my-post.md` is
+   `/writing/my-post`), so it holds only lowercase letters, digits and hyphens: the build fails on
+   any other name (`My Post.md`, `v1.2.md`) and on a Markdown file it wouldn't read (a `.MD`, a
+   `.mdx`, a file in a subfolder) rather than change the address or skip the post.
+2. **The front matter:** the build checks it, drafts included, and fails `npm run build` (and so
+   CI) with a message on:
+   - a key it doesn't know, so a typo such as `darft: true` can't publish a draft;
+   - a missing title, or a description over 160 characters;
+   - a date that isn't a real day written as `YYYY-MM-DD`;
+   - a date more than a day ahead in a post that isn't a draft. The site has no scheduling: a post
+     goes live when it merges, under the date it has. Use the day you publish it, or keep the post
+     a draft until then;
+   - an image under 1200×630, in any build that includes the post.
+
+   ```yaml
+   ---
+   title: The post's title
+   description: One or two sentences for the lists, the feed and the LinkedIn preview (at most 160 characters)
+   date: 2027-01-14 # the day it's published, YYYY-MM-DD; the lists go newest first
+   updated: 2027-01-20 # optional: the day of a later change worth mentioning
+   tags: [architecture] # optional: the feed's categories and article:tag
+   image: ./card.png # optional: the social preview instead of the site's card, at least 1200×630
+   imageAlt: What the card shows # required with an image
+   draft: true # optional: true keeps the post out of the site until you remove it
+   ---
+   ```
+
+3. **The body:** plain Markdown, headings from `##` down (the title is the page's heading), lists,
+   quotes, tables, footnotes, images beside the file (`![What it shows](./diagram.png)`) and fenced
+   code with its language (` ```ts `) for the highlighting. No HTML with a `style` attribute or a
+   script: the guard in CI fails on what the Content-Security-Policy would block.
+   [`src/content/posts/rendering-check/index.md`](src/content/posts/rendering-check/index.md) shows
+   every element; it is a draft that is never published, kept for the checks.
+4. **Preview:** `npm run dev` and open `http://localhost:4321/writing/<slug>`: drafts show there,
+   marked as drafts. `npm run build:drafts && npm run preview:drafts` shows the built site with the
+   drafts (`http://localhost:4321/writing/<slug>`); `npm run build && npm run preview` shows it as
+   it will deploy, without them.
+5. **Publish:** remove `draft: true`, open a pull request and merge it once CI is green. The merge
+   deploys the site, and the post shows on `/writing`, on the home page (the three newest), in
+   `/rss.xml` and in the sitemap; the first post also turns on the rest of the section (see
+   [Features](#-features)). Before
+   sharing it on LinkedIn, paste the address into LinkedIn's Post Inspector, which shows the preview
+   and refreshes LinkedIn's copy of it.
+
+ESLint, and so its Prettier formatting, leaves `src/content/posts/` alone: a post stays as written.
 
 ## 📄 CV artifacts (PDF & OG image)
 
@@ -174,14 +241,16 @@ git add public/static/media/luca-hostettler-cv.pdf public/og-image.png scripts/c
 
 ```text
 site/                    # The site (astro.config.mjs: srcDir)
-├── pages/               # One file per page, plus sitemap.xml.ts
+├── pages/               # One file per page (writing/[slug].astro: a post), sitemap.xml.ts, rss.xml.ts
 ├── layouts/Base.astro   # The <head> and the frame of every page
-├── components/          # Header, footer, project rows, contact links, terminal
+├── components/          # Header, footer, project and post rows, contact links, terminal
 ├── client/              # The bundled browser scripts (filter, terminal, links)
-├── lib/                 # Helpers the pages use (site constants, periods, projects)
-└── styles/              # tokens.css and site.css
+├── lib/                 # Helpers the pages use (site constants, periods, projects, posts, drafts)
+├── styles/              # tokens.css, site.css, and article.css (a post's page only)
+└── content.config.ts    # The posts collection: its front matter, drafts left out
 src/
-├── constants/           # The content: cv.ts (CV, also the PDF), home.ts, projects.ts
+├── constants/           # The content: cv.ts (CV, also the PDF), home.ts, projects.ts, writing.ts
+├── content/posts/       # The posts, one Markdown file each (see How to publish a post)
 ├── lib/                 # terminal.ts (the prompt's commands), track.ts (telemetry)
 ├── types/               # TypeScript types of the content
 └── common/img/          # The avatar and the project pictures

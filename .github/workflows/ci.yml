@@ -57,6 +57,12 @@ jobs:
       - name: ESLint code quality
         run: npm run lint
 
+      # The rules on the posts (site/content.config.ts): an unknown front matter key, a date that
+      # isn't a real day or is ahead, a file name that isn't an address. Each case runs astro sync
+      # in a copy of the site; and the feed's escaping.
+      - name: Post rules
+        run: npm run test:posts
+
       # The site (site/, astro.config.mjs): astro check type-checks it, astro build writes dist/,
       # as the Dockerfile builds it.
       - name: Build site
@@ -69,6 +75,15 @@ jobs:
       # Content-Security-Policy (deploy/web/nginx.conf) would block in the built HTML and CSS.
       - name: Site has no inline code (CSP)
         run: npm run guard
+
+      # The site again with the posts marked draft, among them src/content/posts/rendering-check,
+      # which holds every element a post can contain: the guard over dist-drafts/ checks real
+      # article markup. Production never builds the drafts (scripts/astro.mjs).
+      - name: Posts have no inline code (CSP)
+        run: npm run build:drafts && node scripts/check-inline-code.mjs dist-drafts
+        env:
+          NODE_ENV: production
+          ASTRO_TELEMETRY_DISABLED: 1
 
       - name: Bundle size analysis
         run: |

@@ -6,9 +6,12 @@
   --pebble: #66675f; /* secondary text and link underlines, 5.0:1 */
   --line: #dcdbd2; /* rules and borders only, 1.2:1 */
   --yolk: #f2b705; /* decoration only (the dot, the caret, hover underlines), 1.6:1 */
+  --yolk-deep: #7d5e03; /* the yolk darkened for text: strings in code, 5.8:1 on --shell */
 
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* A post's body only: pages/writing/[slug].astro loads the font */
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
 
   --page-width: 1080px;
 

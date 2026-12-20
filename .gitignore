@@ -9,6 +9,8 @@ _SpecRunner.html
 __benchmarks__
 build/
 dist/
+# npm run build:drafts (the site with the posts marked draft)
+dist-drafts/
 # the types Astro generates
 .astro/
 remote-repo/

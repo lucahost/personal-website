@@ -8,18 +8,23 @@
     "dev": "node scripts/astro.mjs dev",
     "build": "node scripts/astro.mjs check --tsconfig site/tsconfig.json && node scripts/astro.mjs build",
     "preview": "node scripts/astro.mjs preview",
+    "build:drafts": "node scripts/astro.mjs build --drafts --outDir dist-drafts",
+    "preview:drafts": "node scripts/astro.mjs preview --drafts --outDir dist-drafts",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "typecheck": "tsc --noEmit",
     "guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist",
+    "test:posts": "node --test scripts/posts.test.mjs",
     "cv:check": "node scripts/check-cv-artifacts.mjs",
     "cv:stamp": "node scripts/check-cv-artifacts.mjs --update"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
     "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "@types/node": "^26.1.1",
     "astro": "^7.5.2",
     "astro-eslint-parser": "^3.2.0",
@@ -28,7 +33,8 @@
     "eslint-plugin-format": "^2.0.1",
     "parse5": "^8.1.1",
     "postcss": "^8.5.35",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
   },
   "//": "overrides: svgo (an Astro dependency) pins css-what ^7, which has three moderate advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) fixed in 8.1.0. Scoped to svgo, and safe: Astro loads svgo only with an svgOptimizer, which this site does not configure. Drop it once svgo accepts css-what 8. tinypool: an npm audit fix from #71.",
   "overrides": {

@@ -3,6 +3,7 @@
 .github
 node_modules
 dist
+dist-drafts
 # Astro's generated types; the build makes its own
 .astro
 coverage

@@ -25,6 +25,22 @@ export const SITE = {
   },
 } as const
 
+/** A social preview image: an absolute URL (LinkedIn needs one), its size and what it shows */
+export interface SocialImage {
+  url: string
+  width: number
+  height: number
+  alt: string
+}
+
+/** The site's card, every page's social preview unless a post brings its own */
+export const SITE_CARD: SocialImage = {
+  url: new URL(SITE.ogImage.path, SITE.url).href,
+  width: SITE.ogImage.width,
+  height: SITE.ogImage.height,
+  alt: SITE.ogImage.alt,
+}
+
 export const PROFILE_LINKS = {
   github: 'https://github.com/lucahost',
   linkedin: 'https://www.linkedin.com/in/lucahostettler/',
