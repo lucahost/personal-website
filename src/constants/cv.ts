@@ -99,7 +99,7 @@ export const EXPERIENCE: readonly ExperienceEntry[] = [
       {
         title: 'Software Engineer',
         period: 'Feb 2023 — Aug 2024',
-        description: 'Joined the new last-mile team "Firefly" and helped build "Flash Delivery", the same-day delivery option now reaching 55% of Swiss households.',
+        description: 'Joined a new last-mile team and helped build the same-day delivery option now reaching 55% of Swiss households.',
       },
     ],
   },
