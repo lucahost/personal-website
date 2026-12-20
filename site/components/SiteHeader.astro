@@ -1,6 +1,6 @@
 ---
 /** The bar at the top of every page: the site name with its yellow dot, and the menu. */
-import { getPosts } from '../lib/posts'
+import { hasPosts } from '../lib/posts'
 
 interface Props {
   /** The current page's path, to mark its menu item */
@@ -11,12 +11,12 @@ const { current } = Astro.props
 
 // Writing is in the menu once there is a post to read (in dev and build:drafts, a draft counts).
 // Until then /writing says that the first posts are on their way.
-const hasPosts = (await getPosts()).length > 0
+const showWriting = await hasPosts()
 
 const NAV = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
-  { href: '/writing', label: 'Writing', hidden: !hasPosts },
+  { href: '/writing', label: 'Writing', hidden: !showWriting },
   { href: '/about', label: 'About' },
 ].filter(item => !item.hidden)
 

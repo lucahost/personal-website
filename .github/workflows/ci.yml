@@ -57,6 +57,12 @@ jobs:
       - name: ESLint code quality
         run: npm run lint
 
+      # The rules on the posts (site/content.config.ts): an unknown front matter key, a date that
+      # isn't a real day or is ahead, a file name that isn't an address. Each case runs astro sync
+      # in a copy of the site; and the feed's escaping.
+      - name: Post rules
+        run: npm run test:posts
+
       # The site (site/, astro.config.mjs): astro check type-checks it, astro build writes dist/,
       # as the Dockerfile builds it.
       - name: Build site

@@ -1,8 +1,9 @@
 /**
  * /rss.xml: the feed of the Writing section (RSS 2.0), newest post first, each with its title,
- * address, date, description and tags. While there is no post, a valid feed without items, so a
- * reader can subscribe already. Every page's <head> links it (layouts/Base.astro). nginx serves
- * it as text/xml (mime.types), with ETag and Last-Modified like any file.
+ * address, date, description and tags. While there is no post, a valid feed without items; no
+ * page links it until the first post (layouts/Base.astro, SiteFooter.astro). The build writes a
+ * file, so a header set here would go nowhere: nginx serves it as application/rss+xml;
+ * charset=utf-8 (deploy/web/nginx.conf), with ETag and Last-Modified like any file.
  * @module site/pages/rss.xml
  */
 
@@ -44,7 +45,5 @@ export async function GET(): Promise<Response> {
     '</rss>',
     '',
   ].join('\n')
-  return new Response(xml, {
-    headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
-  })
+  return new Response(xml)
 }

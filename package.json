@@ -14,6 +14,7 @@
     "lint:fix": "eslint --fix",
     "typecheck": "tsc --noEmit",
     "guard": "node --test scripts/check-inline-code.test.mjs && node scripts/check-inline-code.mjs dist",
+    "test:posts": "node --test scripts/posts.test.mjs",
     "cv:check": "node scripts/check-cv-artifacts.mjs",
     "cv:stamp": "node scripts/check-cv-artifacts.mjs --update"
   },
@@ -32,7 +33,8 @@
     "eslint-plugin-format": "^2.0.1",
     "parse5": "^8.1.1",
     "postcss": "^8.5.35",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
   },
   "//": "overrides: svgo (an Astro dependency) pins css-what ^7, which has three moderate advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) fixed in 8.1.0. Scoped to svgo, and safe: Astro loads svgo only with an svgOptimizer, which this site does not configure. Drop it once svgo accepts css-what 8. tinypool: an npm audit fix from #71.",
   "overrides": {

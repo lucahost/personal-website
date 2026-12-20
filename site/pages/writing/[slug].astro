@@ -37,7 +37,7 @@ const minutes = readingMinutes(post.body)
   image={image}
   article={{ published: date, modified: updated, tags }}
   jsonLd={blogPostingJsonLd(post, image)}
-  draft={draft}
+  unlisted={draft}
 >
   <article class="article">
     <header class="article-head">

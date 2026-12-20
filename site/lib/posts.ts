@@ -21,12 +21,20 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id))
 }
 
+/**
+ * Whether there is a post to read: the Writing item of the menu, the footer's feed link, the feed
+ * link in every page's head, and /writing's place in search results and the sitemap wait for it
+ */
+export async function hasPosts(): Promise<boolean> {
+  return (await getCollection('posts')).length > 0
+}
+
 /** A post's address: /writing/<file name> */
 export function postPath(post: Post): string {
   return `/writing/${post.id}`
 }
 
-// The dates of the front matter are days (2027-01-14), which YAML reads as midnight UTC
+// The dates of the front matter are days (2027-01-14), which the schema reads as midnight UTC
 const DAY = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',

@@ -1,7 +1,8 @@
 ---
 /**
  * /writing: every post as a row, newest first. While there is none, the page says the first
- * posts are on their way, as the home page does, and the menu has no Writing item yet.
+ * posts are on their way, as the home page does; it stays out of search results and the
+ * sitemap, and the menu has no Writing item yet.
  */
 import { HOME_WRITING_EMPTY } from '../../src/constants/home'
 import { WRITING_STANDFIRST } from '../../src/constants/writing'
@@ -16,7 +17,7 @@ const text = posts.length > 0
 : HOME_WRITING_EMPTY
 ---
 
-<Base title={`Writing — ${SITE.name}`} description={text}>
+<Base title={`Writing — ${SITE.name}`} description={text} unlisted={posts.length === 0}>
   <div class="page-head">
     <h1>Writing</h1>
     <p class="standfirst">{text}</p>

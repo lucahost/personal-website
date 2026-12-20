@@ -1,15 +1,15 @@
 ---
 /** The footer of every page. The feed joins the links once there is a post. */
-import { getPosts } from '../lib/posts'
+import { hasPosts } from '../lib/posts'
 import ContactLinks from './ContactLinks.astro'
 
-const hasPosts = (await getPosts()).length > 0
+const showFeed = await hasPosts()
 ---
 
 <footer class="footer">
   <span>Luca Hostettler, Zürich</span>
   <nav aria-label="Elsewhere">
     <ContactLinks />
-    {hasPosts && <a href="/rss.xml">RSS</a>}
+    {showFeed && <a href="/rss.xml">RSS</a>}
   </nav>
 </footer>

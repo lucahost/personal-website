@@ -17,8 +17,9 @@ terminal prompt and the projects filter.
   a sitemap and `robots.txt`
 - **✍️ Writing**: posts in plain Markdown (`src/content/posts/`, see
   [How to publish a post](#-how-to-publish-a-post)), listed at `/writing` and, the three
-  newest, on the home page, with an RSS feed at `/rss.xml`. The nav shows Writing once there is a
-  post; until then `/writing` says the first posts are on their way
+  newest, on the home page, with an RSS feed at `/rss.xml`. The first post turns the section on:
+  the nav's Writing item, the feed link in every page's head and in the footer, and `/writing` in
+  search results and the sitemap. Until then `/writing` says the first posts are on their way
 - **Little JavaScript**: two small bundled scripts, for the projects filter and the terminal
   prompt. Without JavaScript the filter and the prompt stay hidden and every project shows
 - **🎮 Easter Egg**: a terminal prompt at the end of the home page (try `help`)
@@ -127,6 +128,10 @@ npm run typecheck
 # Run ESLint code quality checks
 npm run lint
 
+# Test the rules on the posts: each case (an unknown front matter key, a date that isn't a real
+# day or is ahead, a file name that isn't an address) through astro sync (runs in CI)
+npm run test:posts
+
 # Test the inline-code guard, then run it over dist/ (runs in CI): it fails on what the
 # Content-Security-Policy would block in the HTML and CSS, such as inline scripts or styles, or
 # images and fonts from elsewhere (it does not scan the .js or .svg files)
@@ -141,18 +146,26 @@ npm run cv:stamp
 
 ## 📝 How to publish a post
 
-1. **The file:** `src/content/posts/<slug>.md`, or `src/content/posts/<slug>/index.md` with the
-   post's images beside it. The name is the address: `src/content/posts/my-post.md` is
-   `/writing/my-post`.
-2. **The front matter:** the build checks it. A missing title or a description over 160
-   characters fails `npm run build`, and so CI, even in a draft; an image under 1200×630 fails any
-   build that includes the post.
+1. **The file:** `src/content/posts/<name>.md`, or `src/content/posts/<name>/index.md` with the
+   post's images beside it. The name is the address (`src/content/posts/my-post.md` is
+   `/writing/my-post`), so it holds only lowercase letters, digits and hyphens: the build fails on
+   any other name (`My Post.md`, `v1.2.md`) and on a Markdown file it wouldn't read (a `.MD`, a
+   `.mdx`, a file in a subfolder) rather than change the address or skip the post.
+2. **The front matter:** the build checks it, drafts included, and fails `npm run build` (and so
+   CI) with a message on:
+   - a key it doesn't know, so a typo such as `darft: true` can't publish a draft;
+   - a missing title, or a description over 160 characters;
+   - a date that isn't a real day written as `YYYY-MM-DD`;
+   - a date more than a day ahead in a post that isn't a draft. The site has no scheduling: a post
+     goes live when it merges, under the date it has. Use the day you publish it, or keep the post
+     a draft until then;
+   - an image under 1200×630, in any build that includes the post.
 
    ```yaml
    ---
    title: The post's title
    description: One or two sentences for the lists, the feed and the LinkedIn preview (at most 160 characters)
-   date: 2027-01-14 # the day it's published; the lists go newest first
+   date: 2027-01-14 # the day it's published, YYYY-MM-DD; the lists go newest first
    updated: 2027-01-20 # optional: the day of a later change worth mentioning
    tags: [architecture] # optional: the feed's categories and article:tag
    image: ./card.png # optional: the social preview instead of the site's card, at least 1200×630
@@ -173,7 +186,8 @@ npm run cv:stamp
    it will deploy, without them.
 5. **Publish:** remove `draft: true`, open a pull request and merge it once CI is green. The merge
    deploys the site, and the post shows on `/writing`, on the home page (the three newest), in
-   `/rss.xml` and in the sitemap; the first post also brings the Writing item into the nav. Before
+   `/rss.xml` and in the sitemap; the first post also turns on the rest of the section (see
+   [Features](#-features)). Before
    sharing it on LinkedIn, paste the address into LinkedIn's Post Inspector, which shows the preview
    and refreshes LinkedIn's copy of it.
 

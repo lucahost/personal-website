@@ -1,12 +1,13 @@
 ---
 /**
  * Every page's frame: the <head> (title, description, canonical URL, social preview, structured
- * data, the feed), the header bar, <main> and the footer. Stylesheets and fonts are bundled files
- * only.
+ * data, the feed once there is a post), the header bar, <main> and the footer. Stylesheets and
+ * fonts are bundled files only.
  */
 import type { SocialImage } from '../lib/site'
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
+import { hasPosts } from '../lib/posts'
 import { SITE, SITE_CARD } from '../lib/site'
 import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-sans/500.css'
@@ -24,8 +25,11 @@ interface Props {
   jsonLd?: Record<string, unknown>
   /** For the 404 page: kept out of search results, and without a canonical URL */
   noindex?: boolean
-  /** A draft's page (only in dev and build:drafts): kept out of search results */
-  draft?: boolean
+  /**
+   * Kept out of search results, with its canonical URL: a draft's page (only in dev and
+   * build:drafts), and /writing until there is a post
+   */
+  unlisted?: boolean
   /** The social preview's title, if not the page's (a post: its title alone) */
   socialTitle?: string
   /** The social preview's image, if not the site's card */
@@ -40,7 +44,7 @@ const {
   ogType = 'website',
   jsonLd,
   noindex = false,
-  draft = false,
+  unlisted = false,
   socialTitle = title,
   image = SITE_CARD,
   article,
@@ -51,6 +55,8 @@ const path = Astro.url.pathname.replace(/(?:\/index)?\.html$/, '') || '/'
 const canonical = new URL(path, Astro.site).href
 // `<` escaped, so no text in the data can close the <script> element early
 const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
+// No page points readers at an empty feed: the link comes with the first post
+const showFeed = await hasPosts()
 ---
 
 <!doctype html>
@@ -61,10 +67,10 @@ const jsonLdText = jsonLd && JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
-    {(noindex || draft) && <meta name="robots" content="noindex" />}
+    {(noindex || unlisted) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Writing`} href="/rss.xml" />
+    {showFeed && <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — Writing`} href="/rss.xml" />}
     <meta name="theme-color" content={SITE.themeColor} />
 
     <meta property="og:type" content={ogType} />
