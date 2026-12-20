@@ -1,19 +1,23 @@
 ---
 /**
  * The home page: the greeting and intro beside the six newest projects (one column on a phone),
- * the writing section, and the terminal prompt at the end.
+ * the writing section (the three newest posts, or a line saying they're on their way), and the
+ * terminal prompt at the end.
  */
 import { Image } from 'astro:assets'
 import avatar from '../../src/common/img/luca.png'
 import { HOME_INTRO, HOME_WRITING_EMPTY } from '../../src/constants/home'
 import ContactLinks from '../components/ContactLinks.astro'
+import PostRows from '../components/PostRows.astro'
 import ProjectRows from '../components/ProjectRows.astro'
 import Terminal from '../components/Terminal.astro'
 import Base from '../layouts/Base.astro'
+import { getPosts } from '../lib/posts'
 import { HOME_PROJECTS } from '../lib/projects'
 import { personJsonLd, SITE } from '../lib/site'
 
 const title = `${SITE.name} — ${SITE.jobTitle}`
+const latestPosts = (await getPosts()).slice(0, 3)
 ---
 
 <Base title={title} description={HOME_INTRO.lead} ogType="profile" jsonLd={personJsonLd()}>
@@ -44,7 +48,19 @@ const title = `${SITE.name} — ${SITE.jobTitle}`
   <section class="writing" aria-labelledby="writing-heading">
     <h2 id="writing-heading">Writing</h2>
     <div>
-      <p>{HOME_WRITING_EMPTY}</p>
+      {
+        latestPosts.length > 0
+          ? (
+              <>
+                <PostRows posts={latestPosts} />
+                <p class="list-more">
+                  <a href="/writing">All posts</a>
+                  <a href="/rss.xml">RSS</a>
+                </p>
+              </>
+            )
+          : <p>{HOME_WRITING_EMPTY}</p>
+      }
     </div>
   </section>
 

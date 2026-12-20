@@ -1,11 +1,15 @@
 ---
-/** The footer of every page. An RSS link joins the links once there is a first post. */
+/** The footer of every page. The feed joins the links once there is a post. */
+import { getPosts } from '../lib/posts'
 import ContactLinks from './ContactLinks.astro'
+
+const hasPosts = (await getPosts()).length > 0
 ---
 
 <footer class="footer">
   <span>Luca Hostettler, Zürich</span>
   <nav aria-label="Elsewhere">
     <ContactLinks />
+    {hasPosts && <a href="/rss.xml">RSS</a>}
   </nav>
 </footer>

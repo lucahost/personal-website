@@ -1,0 +1,314 @@
+/* A post's page (pages/writing/[slug].astro imports this; no other page loads it). One column of
+   about 65 characters a line: 34rem of Plex Serif at 18px averages 0.46em a character. Headings in
+   Plex Sans, code in Plex Mono, nothing animated. Mock-up: site-direction-eggshell-a1.html, the
+   article view. */
+
+.article {
+  max-width: 34rem;
+}
+
+.article-head h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+}
+
+.article-meta {
+  margin: 0 0 30px;
+  color: var(--pebble);
+  font-size: 15px;
+}
+
+.article-draft {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 2px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.article-end {
+  margin: 44px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+/* The body: Markdown as Astro renders it */
+.prose {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table,
+.prose pre,
+.prose hr {
+  margin: 0 0 1.05em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.prose h2 {
+  margin: 1.7em 0 0.5em;
+  font-size: 20px;
+  letter-spacing: -0.008em;
+}
+
+.prose h3 {
+  margin: 1.5em 0 0.4em;
+  font-size: 18px;
+}
+
+.prose h4 {
+  margin: 1.4em 0 0.3em;
+  font-size: 16px;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.3em;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-bottom: 0;
+}
+
+.prose li::marker {
+  color: var(--pebble);
+}
+
+/* GFM task lists: the box instead of the bullet */
+.prose .task-list-item {
+  list-style: none;
+}
+
+.prose .task-list-item > input[type='checkbox'] {
+  margin: 0 0.5em 0 -1.4em;
+  accent-color: var(--ink);
+}
+
+.prose blockquote {
+  padding: 0 0 0 1em;
+  border-left: 3px solid var(--line);
+  color: var(--pebble);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Images through Astro's assets: width and height in the markup, scaled to the column */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--shell);
+}
+
+/* Tables in the sans, scrolling sideways when wider than the column */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose th,
+.prose td {
+  padding: 7px 18px 7px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  border-bottom-color: var(--pebble);
+  font-weight: 600;
+}
+
+.prose th:last-child,
+.prose td:last-child {
+  padding-right: 0;
+}
+
+/* A column's alignment from the Markdown (|:--:|, |--:|), as a class (astro.config.mjs) */
+.prose .align-center {
+  text-align: center;
+}
+
+.prose .align-right {
+  text-align: right;
+}
+
+/* Code: inline, and blocks on the shell white */
+.prose code,
+.prose kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.08em 0.3em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--shell);
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  margin: 1.4em 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--shell);
+  font-size: 14px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.prose pre code {
+  font-size: inherit;
+}
+
+/* Footnotes (GFM): the references, then the notes at the end in the sans */
+.prose sup {
+  line-height: 0;
+}
+
+.prose a[data-footnote-ref] {
+  font-family: var(--font-sans);
+  font-size: 0.75em;
+  text-decoration: none;
+}
+
+.prose .footnotes {
+  margin-top: 2.4em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--line);
+  color: var(--pebble);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.prose .footnotes ol {
+  margin: 0;
+}
+
+.prose .footnotes p {
+  margin: 0 0 0.4em;
+}
+
+/* Hidden on screen, read by screen readers: the footnotes' own heading */
+.prose .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Syntax highlighting: Prism's token classes (astro.config.mjs syntaxHighlight 'prism'), in the
+   site's palette: ink, keywords in bold, comments and punctuation in pebble, strings in the
+   darkened yolk. No colour in the markup, so the Content-Security-Policy's style-src holds. */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.token.punctuation {
+  color: var(--pebble);
+}
+
+.token.keyword,
+.token.atrule,
+.token.rule,
+.token.important,
+.token.bold,
+.token.selector,
+.token.tag {
+  font-weight: 600;
+}
+
+.token.string,
+.token.char,
+.token.template-string,
+.token.attr-value,
+.token.regex,
+.token.url,
+.token.number,
+.token.boolean,
+.token.inserted {
+  color: var(--yolk-deep);
+}
+
+.token.deleted {
+  color: var(--pebble);
+  text-decoration: line-through;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+@media (max-width: 720px) {
+  .article-head h1 {
+    font-size: 26px;
+  }
+
+  .prose {
+    font-size: 17px;
+  }
+}

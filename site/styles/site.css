@@ -100,7 +100,8 @@ a:hover {
   color: var(--pebble);
 }
 
-.nav a[aria-current='page'] {
+/* The current page, or the section of a post (Writing) */
+.nav a[aria-current] {
   color: var(--ink);
 }
 
@@ -136,6 +137,15 @@ h2 {
 }
 
 .list-head a {
+  font-size: 15px;
+}
+
+/* The links under a list: All posts, RSS */
+.list-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
   font-size: 15px;
 }
 

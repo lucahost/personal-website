@@ -70,6 +70,15 @@ jobs:
       - name: Site has no inline code (CSP)
         run: npm run guard
 
+      # The site again with the posts marked draft, among them src/content/posts/rendering-check,
+      # which holds every element a post can contain: the guard over dist-drafts/ checks real
+      # article markup. Production never builds the drafts (scripts/astro.mjs).
+      - name: Posts have no inline code (CSP)
+        run: npm run build:drafts && node scripts/check-inline-code.mjs dist-drafts
+        env:
+          NODE_ENV: production
+          ASTRO_TELEMETRY_DISABLED: 1
+
       - name: Bundle size analysis
         run: |
           echo "📦 Bundle Analysis:"

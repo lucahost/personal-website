@@ -1,0 +1,35 @@
+---
+/**
+ * /writing: every post as a row, newest first. While there is none, the page says the first
+ * posts are on their way, as the home page does, and the menu has no Writing item yet.
+ */
+import { HOME_WRITING_EMPTY } from '../../src/constants/home'
+import { WRITING_STANDFIRST } from '../../src/constants/writing'
+import PostRows from '../components/PostRows.astro'
+import Base from '../layouts/Base.astro'
+import { getPosts } from '../lib/posts'
+import { SITE } from '../lib/site'
+
+const posts = await getPosts()
+const text = posts.length > 0
+? WRITING_STANDFIRST
+: HOME_WRITING_EMPTY
+---
+
+<Base title={`Writing — ${SITE.name}`} description={text}>
+  <div class="page-head">
+    <h1>Writing</h1>
+    <p class="standfirst">{text}</p>
+  </div>
+
+  {
+    posts.length > 0 && (
+      <>
+        <PostRows posts={posts} summaries />
+        <p class="list-more">
+          <a href="/rss.xml">RSS feed</a>
+        </p>
+      </>
+    )
+  }
+</Base>

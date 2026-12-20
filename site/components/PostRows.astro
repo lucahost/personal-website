@@ -1,0 +1,32 @@
+---
+/**
+ * Posts as rows, in the projects' style: the title (linked to the post) and its month, and with
+ * `summaries` the description below. In dev and build:drafts, a draft's row says so.
+ */
+import type { Post } from '../lib/posts'
+import { formatMonth, isoDay, postPath } from '../lib/posts'
+
+interface Props {
+  posts: readonly Post[]
+  summaries?: boolean
+}
+
+const { posts, summaries = false } = Astro.props
+---
+
+<ul class="rows">
+  {
+    posts.map(post => (
+      <li>
+        <span class="row-title">
+          <a href={postPath(post)}>{post.data.title}</a>
+        </span>
+        <span class="row-year">
+          {post.data.draft && 'Draft · '}
+          <time datetime={isoDay(post.data.date)}>{formatMonth(post.data.date)}</time>
+        </span>
+        {summaries && <span class="row-summary">{post.data.description}</span>}
+      </li>
+    ))
+  }
+</ul>

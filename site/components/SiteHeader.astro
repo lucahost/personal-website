@@ -1,5 +1,7 @@
 ---
 /** The bar at the top of every page: the site name with its yellow dot, and the menu. */
+import { getPosts } from '../lib/posts'
+
 interface Props {
   /** The current page's path, to mark its menu item */
   current: string
@@ -7,16 +9,25 @@ interface Props {
 
 const { current } = Astro.props
 
-// Writing is a page of a later step: its menu item stays hidden until that page exists (the step
-// sets this to true). The home page's Writing section stays as it is.
-const SHOW_WRITING = false
+// Writing is in the menu once there is a post to read (in dev and build:drafts, a draft counts).
+// Until then /writing says that the first posts are on their way.
+const hasPosts = (await getPosts()).length > 0
 
 const NAV = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
-  { href: '/writing', label: 'Writing', hidden: !SHOW_WRITING },
+  { href: '/writing', label: 'Writing', hidden: !hasPosts },
   { href: '/about', label: 'About' },
 ].filter(item => !item.hidden)
+
+/** The page itself is the current page; a post marks Writing as its section */
+function currentState(href: string): 'page' | 'true' | undefined {
+  if (href === current)
+    return 'page'
+  if (href !== '/' && current.startsWith(`${href}/`))
+    return 'true'
+  return undefined
+}
 ---
 
 <header class="bar">
@@ -25,9 +36,6 @@ const NAV = [
     <a href="/">Luca Hostettler</a>
   </div>
   <nav class="nav" aria-label="Main">
-    {NAV.map((item) => {
-      const isCurrent = item.href === current
-      return <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>{item.label}</a>
-    })}
+    {NAV.map(item => <a href={item.href} aria-current={currentState(item.href)}>{item.label}</a>)}
   </nav>
 </header>
