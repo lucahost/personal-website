@@ -1,5 +1,5 @@
 ---
-title: We asked before we taught
+title: 'How are you doing with AI? We asked before we taught'
 description: Three AI workshops for engineers in one year, and what changed because we listened to people first.
 date: 2026-12-23
 ---
