@@ -145,6 +145,27 @@
   background: var(--shell);
 }
 
+/* A figure: an inline SVG (so its text uses the page's Plex Sans) at most 400px wide, scaling down
+   on a phone, with the caption below in the muted colour */
+.prose .figure {
+  max-width: 400px;
+  margin: 1.6em 0;
+}
+
+.prose .figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prose .figure figcaption {
+  margin-top: 0.6em;
+  color: var(--pebble);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 /* Tables in the sans, scrolling sideways when wider than the column */
 .prose table {
   display: block;
