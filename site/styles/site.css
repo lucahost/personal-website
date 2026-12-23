@@ -594,8 +594,8 @@ h2 {
 @media (min-width: 901px) {
   .rows li[data-year] {
     position: relative;
-    grid-template-columns: 5.3rem minmax(0, 1fr) 13.5rem 5.3rem;
-    column-gap: 14px;
+    grid-template-columns: 5.25rem minmax(0, 1fr) 13.25rem 5.4rem;
+    column-gap: 12px;
     padding: 12px 0;
   }
 
