@@ -37,9 +37,10 @@
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
   },
-  "//": "overrides: svgo (an Astro dependency) pins css-what ^7, which has three moderate advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) fixed in 8.1.0. Scoped to svgo, and safe: Astro loads svgo only with an svgOptimizer, which this site does not configure. Drop it once svgo accepts css-what 8. tinypool: an npm audit fix from #71.",
+  "//": "overrides: svgo (an Astro dependency) pins css-what ^7, which has three moderate advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) fixed in 8.1.0. Scoped to svgo, and safe: Astro loads svgo only with an svgOptimizer, which this site does not configure. Drop it once svgo accepts css-what 8. css-select: svgo wants ^6, whose domutils ^3 has two high advisories (GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf) fixed in 4.1.0; css-select 7 takes domutils 4. Drop it once svgo accepts css-select 7. tinypool: an npm audit fix from #71.",
   "overrides": {
     "svgo": {
+      "css-select": "^7.0.0",
       "css-what": "^8.1.0"
     },
     "tinypool": "^2.2.0"
