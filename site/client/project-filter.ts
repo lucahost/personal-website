@@ -21,6 +21,12 @@ if (group) {
       button.setAttribute('aria-pressed', String(button === pressed))
     for (const row of rows)
       row.hidden = category !== 'all' && row.dataset.category !== category
+    // The wide layout shows a year once per run of rows: redo the runs for the rows now showing
+    let previous: string | undefined
+    for (const row of rows.filter(item => !item.hidden)) {
+      row.toggleAttribute('data-year-repeat', row.dataset.year === previous)
+      previous = row.dataset.year
+    }
   })
 
   group.hidden = false

@@ -14,14 +14,24 @@ interface Props {
 }
 
 const { projects, detailed = false } = Astro.props
+
+// On a wide screen the years form a column and a year shared with the row above shows once: the
+// repeat stays in the HTML (a phone shows every year, a screen reader reads it) and CSS hides it.
+// client/project-filter.ts redoes this for the rows that stay when a category is picked.
+const periods = projects.map(project => formatPeriod(project.year))
+const repeatsYear = (index: number) => detailed && index > 0 && periods[index] === periods[index - 1]
 ---
 
 <ul class="rows">
   {
-    projects.map((project) => {
+    projects.map((project, index) => {
       const href = projectUrl(project)
       return (
-        <li data-category={detailed ? project.category : undefined}>
+        <li
+          data-category={detailed ? project.category : undefined}
+          data-year={detailed ? periods[index] : undefined}
+          data-year-repeat={repeatsYear(index) || undefined}
+        >
           <span class="row-title">
             {href
               ? (
@@ -31,16 +41,18 @@ const { projects, detailed = false } = Astro.props
                 )
               : project.title}
           </span>
-          <span class="row-year">{formatPeriod(project.year)}</span>
+          <span class="row-year">{periods[index]}</span>
           <span class="row-summary">{project.summary}</span>
           {detailed && (
             <span class="row-meta">
               <span class="row-tech">{project.technologies.join(', ')}</span>
-              {projectLinks(project).map(link => (
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                </a>
-              ))}
+              <span class="row-links">
+                {projectLinks(project).map(link => (
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </span>
             </span>
           )}
         </li>
