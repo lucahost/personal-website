@@ -19,6 +19,7 @@ const { projects, detailed = false } = Astro.props
 // repeat stays in the HTML (a phone shows every year, a screen reader reads it) and CSS hides it.
 // client/project-filter.ts redoes this for the rows that stay when a category is picked.
 const periods = projects.map(project => formatPeriod(project.year))
+const repeatsYear = (index: number) => detailed && index > 0 && periods[index] === periods[index - 1]
 ---
 
 <ul class="rows">
@@ -29,7 +30,7 @@ const periods = projects.map(project => formatPeriod(project.year))
         <li
           data-category={detailed ? project.category : undefined}
           data-year={detailed ? periods[index] : undefined}
-          data-year-repeat={detailed && index > 0 && periods[index] === periods[index - 1] ? '' : undefined}
+          data-year-repeat={repeatsYear(index) || undefined}
         >
           <span class="row-title">
             {href
