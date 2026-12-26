@@ -19,9 +19,9 @@ ARG VITE_TRACK_ENDPOINT=https://hostettler.io/track
 RUN VITE_TRACK_ENDPOINT="$VITE_TRACK_ENDPOINT" npm run build \
  && node scripts/check-inline-code.mjs dist
 
-# The base smoke runs on the cluster too (vps-gitops bootstrap/lib.sh SMOKE_SRC_IMAGE): the
-# linux/amd64 manifest of nginx-unprivileged 1.31.7-alpine3.24.
-FROM docker.io/nginxinc/nginx-unprivileged:1.31.7-alpine3.24@sha256:c3bcf3d1a53a027bfa515b9fe4fbbe7bf6b791476a5af853de439ad494b145bd
+# The linux/amd64 manifest of nginx-unprivileged 1.31.11-alpine3.24. From nginx/, not nginxinc/: Docker
+# Hub's nginxinc/ name stopped at 1.31.7; the same maintainers publish newer builds only under nginx/.
+FROM docker.io/nginx/nginx-unprivileged:1.31.11-alpine3.24@sha256:a81619720de704e4b0af5135a0e8fc1ead4de5cdc810492564fc7f646f2725b6
 USER root
 RUN rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
 COPY deploy/web/nginx.conf /etc/nginx/nginx.conf
