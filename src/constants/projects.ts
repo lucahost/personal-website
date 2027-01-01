@@ -22,8 +22,8 @@ export const PROJECTS_DATA: readonly Project[] = [
     id: 'senn',
     title: 'Senn',
     year: '2026-present',
-    description: 'Free checkup for your Linux server: which updates are waiting, which ports are open, and what it could not check.',
-    summary: 'Free checkup for your Linux server: which updates are waiting, which ports are open, and what it could not check',
+    description: 'Free checkup for your Linux server: waiting updates and open ports.',
+    summary: 'Free checkup for your Linux server: waiting updates and open ports',
     image: senn,
     technologies: [
       'C#',
