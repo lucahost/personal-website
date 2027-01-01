@@ -11,12 +11,31 @@ import network from '../common/img/network.jpg'
 import orcaLogiDeck from '../common/img/orcaLogiDeck.png'
 import planningTool from '../common/img/planningTool.png'
 import portal from '../common/img/portal.png'
+import senn from '../common/img/senn.svg'
 import smartContracts from '../common/img/smartContracts.png'
 import thesis from '../common/img/thesis.png'
 import uno from '../common/img/uno.png'
 import zueriRadar from '../common/img/zueriRadar.png'
 
 export const PROJECTS_DATA: readonly Project[] = [
+  {
+    id: 'senn',
+    title: 'Senn',
+    year: '2026-present',
+    description: 'Free checkup for your Linux server: which updates are waiting, which ports are open, and what it could not check.',
+    summary: 'Free checkup for your Linux server: which updates are waiting, which ports are open, and what it could not check',
+    image: senn,
+    technologies: [
+      'C#',
+      '.NET 11',
+      'Linux',
+      'CLI',
+    ],
+    category: 'web',
+    liveUrl: 'https://getsenn.dev',
+    githubUrl: 'https://github.com/senn-app/senn',
+    featured: true,
+  },
   {
     id: 'orca-logi-deck',
     title: 'Orca Logi Deck',
@@ -289,10 +308,10 @@ export const PROJECTS_DATA: readonly Project[] = [
  * The projects on the home page, in this order: the six newest, as the list above orders them.
  */
 export const HOME_PROJECT_IDS: readonly string[] = [
+  'senn',
   'orca-logi-deck',
   'luna-eats',
   'zueri-radar',
   'move',
   'loore-8053',
-  'fantasy-brrr',
 ]
